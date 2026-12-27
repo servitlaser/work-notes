@@ -1,5 +1,5 @@
 /* Work Notes — service worker: guarda a app no telemóvel para abrir sem internet. */
-const VERSION = "wn-v2";
+const VERSION = "wn-v3";
 const CORE = ["./", "./index.html", "./config.js", "./wn-google.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

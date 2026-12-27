@@ -18,6 +18,8 @@
     "https://www.googleapis.com/auth/drive.file",
     "https://www.googleapis.com/auth/calendar.events"
   ].join(" ");
+  const NEEDED = SCOPES.split(" ").filter((x) => x.startsWith("https://"));
+  const SCOPE_MSG = "Faltam permissões da Google. Toca em “Ligar” e marca todas as caixas (Drive e Calendário).";
   const DATA_FILE = "worknotes-data.json";
   const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; } })();
   const online = () => navigator.onLine !== false;
@@ -83,6 +85,7 @@
     const pr = profile();
     if (pr?.email) p.set("login_hint", pr.email);
     if (silent) p.set("prompt", "none");
+    else if (ls.get("wn-consent")) p.set("prompt", "consent");
     else if (!pr?.email) p.set("prompt", "select_account");
     location.assign("https://accounts.google.com/o/oauth2/v2/auth?" + p.toString());
   }
@@ -116,6 +119,11 @@
             S.blocked = "Este telemóvel tem os registos de " + owner + ". Só essa conta pode ser ligada aqui.";
             emit(); return;
           }
+          const got = (h.get("scope") || "").split(/[ +]/);
+          if (h.get("scope") && NEEDED.some((x) => !got.includes(x))) {
+            ls.set("wn-token", null); ls.set("wn-consent", 1); S.blocked = SCOPE_MSG; emit(); return;
+          }
+          ls.set("wn-consent", null);
           ls.set("wn-owner", email);
           if (ls.get("wn-owner") !== email) { S.blocked = "O telemóvel não deixou guardar a sessão."; emit(); return; }
           ls.set("wn-profile", { name: u.name || "", email });
@@ -143,6 +151,12 @@
     try { r = await fetch(url, { ...opts, headers: { ...(opts.headers || {}), Authorization: "Bearer " + t } }); }
     catch { throw { code: "offline" }; }
     if (r.status === 401) { ls.set("wn-token", null); S.needsLogin = true; emit(); throw { code: "needs_reauth" }; }
+    if (r.status === 403) {
+      const txt = await r.text().catch(() => "");
+      if (/insufficient|SCOPE/i.test(txt)) { ls.set("wn-token", null); ls.set("wn-consent", 1); S.blocked = SCOPE_MSG; emit(); throw { code: "needs_reauth" }; }
+      const reason = (/"reason":\s*"([^"]+)"/.exec(txt) || [])[1] || "";
+      throw { code: "tool_error", status: 403, reason };
+    }
     if (!r.ok) throw { code: r.status === 404 || r.status === 410 ? "not_found" : "tool_error", status: r.status };
     return r;
   }
@@ -225,7 +239,7 @@
       S.lastSync = Date.now(); ls.set("wn-last-sync", S.lastSync);
       if (changedLocal) notifySubs();
     } catch (e) {
-      S.error = e?.code === "needs_reauth" || e?.code === "approval_required" ? "" : "A sincronização falhou; nova tentativa em breve.";
+      S.error = e?.code === "needs_reauth" || e?.code === "approval_required" ? "" : "A sincronização falhou" + (e?.status ? " (erro " + e.status + (e.reason ? " " + e.reason : "") + ")" : "") + "; nova tentativa em breve.";
       if (e?.code !== "needs_reauth" && e?.code !== "approval_required") scheduleSync(60000);
     } finally {
       S.syncing = false;

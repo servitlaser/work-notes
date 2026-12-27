@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work Notes</title>
+<meta name="theme-color" content="#12181D">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="config.js"></script>
+<script src="wn-google.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231B2833%22/%3E%3Cpath%20d%3D%22M17%2010h21l9%209v33a3%203%200%200%201-3%203H17a3%203%200%200%201-3-3V13a3%203%200%200%201%203-3z%22%20fill%3D%22%23EEF2F5%22/%3E%3Cpath%20d%3D%22M38%2010v9h9z%22%20fill%3D%22%23B9C6D0%22/%3E%3Cpath%20d%3D%22M20%2026h15M20%2033h19M20%2040h11%22%20stroke%3D%22%238496A5%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2246%22%20r%3D%2212%22%20fill%3D%22%23F2B705%22%20stroke%3D%22%231B2833%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M40.5%2046.5l4%204%207.5-8%22%20fill%3D%22none%22%20stroke%3D%22%231B2833%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EDF0; --surface:#FFFFFF; --ink:#1B2833; --muted:#5E6E7B; --line:#CCD5DC;
+  --accent:#F2B705; --on-accent:#1B2833; --list:#2F65A7; --sel:#E9EDF0; --mark:#FCE38A; --danger:#B3261E;
+  --font:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12181D; --surface:#1C252C; --ink:#E5EBEF; --muted:#93A3AF; --line:#2E3A43;
+    --mark:#6B5410; --danger:#F2847C; --list:#7FA9E6; --sel:#26313A; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12181D; --surface:#1C252C; --ink:#E5EBEF; --muted:#93A3AF; --line:#2E3A43;
+  --mark:#6B5410; --danger:#F2847C; --list:#7FA9E6; --sel:#26313A; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+img{max-width:100%;display:block}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-family:var(--cond);font-weight:700;font-size:30px;letter-spacing:.01em;margin:0;line-height:1}
+.count{color:var(--muted);font-size:14px;margin-left:8px;font-family:var(--font);font-weight:500}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:grid;place-items:center}
+.search{position:relative}
+.search input{width:100%;height:50px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);padding:0 44px 0 44px;font-size:18px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.search .clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;color:var(--muted);font-size:22px;display:none}
+.search.has .clear{display:block}
+
+.menu-btn{width:42px;height:42px;border:0;background:none;display:grid;place-items:center;margin-left:-8px;flex:none}
+.title-wrap{display:flex;align-items:center;gap:4px;min-width:0;flex:1}
+h1#viewTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:15;opacity:0;pointer-events:none;transition:opacity .2s}
+.backdrop.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(86vw,360px);background:var(--surface);z-index:16;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:4px 0 24px rgba(0,0,0,.25)}
+.drawer.open{transform:none;visibility:visible;transition:transform .22s ease}
+@media (prefers-reduced-motion:reduce){.drawer,.backdrop{transition:none}}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 16px 0;font-family:var(--cond);font-size:22px;font-weight:700}
+.brand img{width:34px;height:34px;border-radius:9px}
+.d-head{display:flex;align-items:center;gap:12px;padding:20px 12px 14px 16px}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--list);color:#fff;display:grid;place-items:center;font-weight:600;font-size:18px;flex:none}
+.d-who{min-width:0;flex:1}
+.d-name{font-weight:600;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-mail{color:var(--muted);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-scroll{flex:1;overflow-y:auto;padding:2px 0 12px}
+.d-item{display:flex;align-items:center;gap:16px;width:100%;min-height:52px;padding:0 16px;border:0;background:none;text-align:left;font-size:17px;font-weight:500;border-radius:0}
+.d-item[aria-current="true"]{background:var(--sel)}
+.d-item .ic{width:26px;flex:none;display:grid;place-items:center;color:var(--list)}
+.d-item .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.d-item .n{color:var(--muted);font-size:15px;font-weight:500}
+.d-item,.f-head .fname{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.d-sep{height:1px;background:var(--line);margin:8px 16px}
+.f-head{display:flex;align-items:center;min-height:52px;padding:0 4px 0 16px}
+.f-head .fname{flex:1;min-width:0;border:0;background:none;text-align:left;font-weight:600;font-size:17px;height:52px;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-head .ib{width:42px;height:42px;border:0;background:none;display:grid;place-items:center;color:var(--muted)}
+.f-head .chev{transition:transform .15s}
+.f-head.closed .chev{transform:rotate(-90deg)}
+.f-body{margin-left:26px;border-left:2px solid var(--line)}
+.f-body .d-item{padding-left:20px}
+.f-empty{color:var(--muted);font-size:14px;padding:6px 20px 10px}
+.d-foot{display:flex;align-items:center;border-top:1px solid var(--line);padding:4px 6px 4px 0}
+.d-foot .d-item{flex:1;color:var(--muted)}
+.d-foot .ib{width:48px;height:48px;border:0;background:none;display:grid;place-items:center;color:var(--muted)}
+.as-wrap{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.as-wrap.open{display:flex}
+.as{background:var(--surface);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.as h4{margin:0;padding:12px 20px 8px;font-size:15px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.as button{display:block;width:100%;text-align:left;border:0;background:none;padding:14px 20px;font-size:17px;font-weight:500}
+.as button.danger{color:var(--danger)}
+.as button.cur::after{content:"  ✓";color:var(--list)}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:15px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.add{border-style:dashed;color:var(--muted)}
+
+main{padding:8px 16px 110px;max-width:720px;margin:0 auto}
+.group-head{font-family:var(--cond);font-weight:600;font-size:19px;color:var(--muted);margin:18px 0 8px}
+.list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item{display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--surface);border:0;text-align:left;width:100%}
+.thumb{flex:none;width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--bg)}
+.thumb.none{display:grid;place-items:center;color:var(--muted);font-family:var(--cond);font-size:26px;font-weight:700}
+.item-body{min-width:0;flex:1}
+.item-title{font-weight:600;font-size:17px;margin:0 0 2px;overflow-wrap:anywhere}
+.item-snip{color:var(--muted);font-size:15px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.item-meta{font-size:13px;color:var(--muted);margin-top:4px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
+
+.empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.empty strong{display:block;font-family:var(--cond);font-size:24px;color:var(--ink);margin-bottom:6px}
+
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));height:58px;padding:0 22px 0 18px;border-radius:29px;border:0;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:17px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:6}
+.fab span{font-size:28px;line-height:1;margin-top:-2px}
+
+/* Folhas (ecrãs sobrepostos) */
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(100%);transition:transform .22s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+#editSheet,#evSheet{z-index:25}
+.check{display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:18px}
+.check input{width:22px;height:22px;accent-color:var(--accent)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.cal-wk{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);border-left:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--bg)}
+.bar h2{flex:1;margin:0;font-family:var(--cond);font-size:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.txt-btn{height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:600}
+.txt-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.txt-btn.danger{color:var(--danger)}
+.sheet-body{flex:1;overflow-y:auto;padding:16px;max-width:720px;width:100%;margin:0 auto}
+
+label.f{display:block;font-weight:600;font-size:15px;margin:0 0 6px}
+.field{margin-bottom:18px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;font-size:17px}
+.field textarea{min-height:180px;resize:vertical;line-height:1.5}
+.row{display:flex;gap:8px}
+.row select{flex:1}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.imgs figure{margin:0;position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface)}
+.imgs figure img{width:100%;height:100%;object-fit:cover}
+.imgs .rm{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:15px;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:1}
+.add-img{aspect-ratio:1;border:2px dashed var(--line);border-radius:8px;background:none;color:var(--muted);font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px}
+.add-img b{font-size:28px;font-weight:500}
+
+.detail-title{font-family:var(--cond);font-size:30px;font-weight:700;line-height:1.1;margin:4px 0 6px;overflow-wrap:anywhere}
+.detail-meta{color:var(--muted);font-size:14px;margin-bottom:16px}
+.detail-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.55;margin-bottom:18px}
+.gallery{display:flex;flex-direction:column;gap:10px}
+.gallery img{border-radius:10px;width:100%}
+
+.setting{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.setting h3{margin:0 0 4px;font-size:17px}
+.setting p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.grp-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.grp-row:first-of-type{border-top:0}
+.grp-row span{flex:1;font-weight:500;overflow-wrap:anywhere}
+.grp-row small{color:var(--muted)}
+
+.viewer{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.viewer.open{display:flex}
+.viewer img{max-height:100%;max-width:100%;object-fit:contain}
+
+.toggle{display:flex;align-items:center;gap:10px;font-weight:500}
+.toggle input{width:22px;height:22px;accent-color:var(--accent)}
+.setting a{color:inherit;font-weight:600}
+.cal-nav{display:flex;align-items:center;gap:6px;margin:14px 0 8px}
+.cal-nav h3{flex:1;margin:0;font-family:var(--cond);font-size:24px;font-weight:600;text-transform:capitalize}
+.cal-nav .icon-btn{width:40px;height:40px}
+.cal-grid{display:grid;grid-template-columns:minmax(0,30px) repeat(7,minmax(0,1fr));column-gap:2px;row-gap:2px;overflow:hidden;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.cal-wd{text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:2px 0 6px}
+.cal-day{aspect-ratio:1/1;border:0;background:none;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px;font-weight:500;padding:0}
+.cal-day.out{visibility:hidden}
+[hidden]{display:none !important}
+.cal-day.today{background:var(--list);color:#fff}
+.cal-day .num{width:min(32px,100%);aspect-ratio:1/1;border-radius:50%;display:grid;place-items:center}
+.cal-day{min-width:0}
+.cal-wd{min-width:0;overflow:hidden}
+.cal-wk{min-width:0;font-size:12px !important}
+.cal-day.sel .num{background:var(--accent);color:var(--on-accent);font-weight:700;box-shadow:0 0 0 2px var(--surface)}
+.cal-wk{background:var(--bg);border-radius:8px;margin:3px 4px 3px 0;color:var(--ink) !important;border-left:0 !important}
+.cal-day .dots{display:flex;gap:2px;height:5px}
+.cal-day .dots i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.cal-day.today .dots i{background:#fff}
+.cal-status{font-size:13px;color:var(--muted);margin:8px 2px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cal-status.err{color:var(--danger)}
+.ev{display:flex;gap:12px;width:100%;text-align:left;border:0;font:inherit;cursor:pointer;background:var(--surface);padding:12px;color:inherit;text-decoration:none}
+.ev .t{flex:none;width:62px;font-size:14px;font-weight:600;color:var(--list);line-height:1.3}
+.ev .b{min-width:0;flex:1}
+.ev .s{font-weight:600;overflow-wrap:anywhere}
+.ev .l{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.day-head.today{color:var(--list)}
+.chk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;align-self:center;color:#fff;margin-right:-2px}
+.item.done .chk{background:var(--list);border-color:var(--list)}
+.item.done .item-title{text-decoration:line-through;color:var(--muted)}
+.item.done .item-snip{text-decoration:line-through}
+.item.done .thumb{opacity:.45}
+.done-head{display:flex;align-items:center;gap:8px;border:0;background:none;color:var(--list);font-weight:600;font-size:18px;padding:18px 4px 10px}
+.done-head .dchev{display:inline-block;transition:transform .15s;font-size:22px;line-height:1}
+.done-head[aria-expanded="true"] .dchev{transform:rotate(90deg)}
+.syncbar{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:500;background:var(--mark);color:var(--ink)}
+.syncbar[hidden]{display:none}
+.syncbar .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--danger)}
+.syncbar.busy .dot{background:var(--list);animation:wnpulse 1s ease-in-out infinite alternate}
+@keyframes wnpulse{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.syncbar.busy .dot{animation:none}}
+.sortbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:10px 0 2px;font-size:14px;color:var(--muted)}
+.sortbar select{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:6px 8px;font-size:14px}
+.item.picked{background:var(--sel);box-shadow:inset 4px 0 0 var(--accent)}
+.item .pick{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;align-self:center;font-size:14px;font-weight:700}
+.item.picked .pick{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pin{color:var(--accent);font-weight:700}
+.selbar{position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.selbar{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) 44px}
+.selbar[hidden]{display:none !important}
+.selbar b{grid-column:1/4;grid-row:1;align-self:center;font-size:15px;padding-left:6px}
+.selbar #selX{grid-column:4;grid-row:1}
+.selbar button{height:42px;padding:0 8px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:inherit;font-weight:600}
+:root[data-theme="light"] .selbar button{background:rgba(255,255,255,.18)}
+.vactions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.vactions .txt-btn{height:38px;font-size:15px}
+.dlg-wrap{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
+.dlg-wrap.open{display:flex}
+.dlg{background:var(--surface);border-radius:14px;width:100%;max-width:420px;padding:20px}
+.dlg p{margin:0 0 14px;font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.dlg input{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:17px;margin-bottom:16px}
+.dlg .btns{display:flex;justify-content:flex-end;gap:8px}
+.txt-btn.primary.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div class="title-wrap">
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-controls="drawer" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h1 id="viewTitle">Work Notes</h1><span class="count" id="count"></span>
+    </div>
+    <button class="icon-btn" id="listMenu" aria-label="Opções da lista" hidden>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>
+    </button>
+  </div>
+  <div class="search" id="searchWrap">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <label class="sr" for="q">Pesquisar</label>
+    <input id="q" type="search" placeholder="Pesquisar palavra ou frase" autocomplete="off" enterkeyhint="search">
+    <button class="clear" id="clearQ" aria-label="Limpar pesquisa">×</button>
+  </div>
+  <div class="syncbar" id="syncBar" role="status" hidden><span class="dot"></span><span id="syncTxt" style="flex:1"></span><button class="txt-btn" id="syncBtn" hidden style="height:36px">Ligar</button></div>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<nav class="drawer" id="drawer" aria-label="Menu">
+  <div class="brand"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231B2833%22/%3E%3Cpath%20d%3D%22M17%2010h21l9%209v33a3%203%200%200%201-3%203H17a3%203%200%200%201-3-3V13a3%203%200%200%201%203-3z%22%20fill%3D%22%23EEF2F5%22/%3E%3Cpath%20d%3D%22M38%2010v9h9z%22%20fill%3D%22%23B9C6D0%22/%3E%3Cpath%20d%3D%22M20%2026h15M20%2033h19M20%2040h11%22%20stroke%3D%22%238496A5%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2246%22%20r%3D%2212%22%20fill%3D%22%23F2B705%22%20stroke%3D%22%231B2833%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M40.5%2046.5l4%204%207.5-8%22%20fill%3D%22none%22%20stroke%3D%22%231B2833%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E" alt="">Work Notes</div>
+  <div class="d-head">
+    <div class="avatar" id="avatar">WN</div>
+    <div class="d-who"><div class="d-name" id="dName">Work Notes</div><div class="d-mail" id="dMail"></div></div>
+    <button class="icon-btn" id="openSettings" aria-label="Definições e cópias de segurança">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </div>
+  <div class="d-scroll" id="dScroll"></div>
+  <div class="d-foot">
+    <button class="d-item" id="dNewList"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="lbl">Nova lista</span></button>
+    <button class="ib" id="dNewFolder" aria-label="Nova pasta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-6"/><path d="M19 2v6M16 5h6"/></svg></button>
+  </div>
+</nav>
+<div class="as-wrap" id="asWrap"><div class="as" id="as" role="menu"></div></div>
+<main id="main"></main>
+
+<button class="fab" id="fab"><span>+</span><b id="fabLbl" style="font-weight:600">Novo registo</b></button>
+
+<!-- Editar / novo -->
+<section class="sheet" id="editSheet" aria-modal="true" role="dialog" aria-labelledby="editTitle">
+  <div class="bar">
+    <button class="txt-btn" id="editCancel">Cancelar</button>
+    <h2 id="editTitle">Novo registo</h2>
+    <button class="txt-btn primary" id="editSave">Guardar</button>
+  </div>
+  <div class="sheet-body">
+    <div class="field" id="titleField">
+      <label class="f" for="fTitle">Título</label>
+      <input id="fTitle" type="text" placeholder="Ex.: Medidas da porta da garagem">
+    </div>
+    <div class="field">
+      <label class="f" for="fGroup">Lista</label>
+      <div class="row">
+        <select id="fGroup"></select>
+        <button class="txt-btn" id="fNewGroup" type="button">Nova lista</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="f" for="fText">Texto</label>
+      <textarea id="fText" placeholder="Escreve aqui tudo o que queres guardar"></textarea>
+    </div>
+    <div class="field">
+      <label class="f">Imagens</label>
+      <div class="imgs" id="fImgs"></div>
+      <input id="fFile" type="file" accept="image/*" multiple hidden>
+    </div>
+    <div class="field" id="deleteWrap" hidden>
+      <button class="txt-btn danger" id="editDelete" type="button">Apagar este registo</button>
+    </div>
+  </div>
+</section>
+
+<!-- Ver registo -->
+<section class="sheet" id="evSheet" aria-modal="true" role="dialog" aria-labelledby="evTitle">
+  <div class="bar">
+    <button class="txt-btn" id="evCancel">Cancelar</button>
+    <h2 id="evTitle">Novo evento</h2>
+    <button class="txt-btn primary" id="evSave">Criar</button>
+  </div>
+  <div class="sheet-body">
+    <div class="field"><label class="f" for="evSum">Título</label><input id="evSum" type="text" placeholder="Ex.: Consulta, turno, pagamento"></div>
+    <label class="check"><input type="checkbox" id="evAll"> Todo o dia</label>
+    <div class="field"><label class="f" for="evSD">Início</label><div class="two"><input id="evSD" type="date"><input id="evST" type="time"></div></div>
+    <div class="field"><label class="f" for="evED">Fim</label><div class="two"><input id="evED" type="date"><input id="evET" type="time"></div></div>
+    <div class="field"><label class="f" for="evRem">Aviso</label>
+      <select id="evRem">
+        <option value="keep" id="evKeepOpt">Manter como está</option>
+        <option value="def">Predefinido do calendário</option>
+        <option value="none">Sem aviso</option>
+        <option value="0">Na hora</option>
+        <option value="10">10 minutos antes</option>
+        <option value="30">30 minutos antes</option>
+        <option value="60">1 hora antes</option>
+        <option value="1440">1 dia antes</option>
+      </select></div>
+    <div class="field"><label class="f" for="evLoc">Local</label><input id="evLoc" type="text"></div>
+    <div class="field"><label class="f" for="evDesc">Descrição</label><textarea id="evDesc" style="min-height:110px"></textarea></div>
+  </div>
+</section>
+
+<section class="sheet" id="viewSheet" aria-modal="true" role="dialog" aria-labelledby="viewBarTitle">
+  <div class="bar">
+    <button class="txt-btn" id="viewBack">Voltar</button>
+    <h2 id="viewBarTitle"></h2>
+    <button class="txt-btn primary" id="viewEdit">Editar</button>
+  </div>
+  <div class="sheet-body" id="viewBody"></div>
+</section>
+
+<!-- Definições -->
+<section class="sheet" id="setSheet" aria-modal="true" role="dialog" aria-labelledby="setTitle">
+  <div class="bar">
+    <button class="txt-btn" id="setBack">Voltar</button>
+    <h2 id="setTitle">Definições</h2>
+  </div>
+  <div class="sheet-body">
+    <div class="setting">
+      <h3>Aparência</h3>
+      <p>Escolhe o tema da app.</p>
+      <select id="themeSel" style="width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:17px">
+        <option value="auto">Automático (igual ao telemóvel)</option>
+        <option value="light">Claro</option>
+        <option value="dark">Escuro</option>
+      </select>
+    </div>
+    <div class="setting">
+      <h3>Conta Google</h3>
+      <p id="accTxt">Liga a tua conta Google para sincronizar os registos entre telemóveis e para veres o teu calendário. Sem ligação, a app funciona na mesma e guarda tudo no telemóvel.</p>
+      <div class="row">
+        <button class="txt-btn primary" id="accConnect">Ligar conta Google</button>
+        <button class="txt-btn" id="accSync" hidden>Sincronizar agora</button>
+        <button class="txt-btn danger" id="accOut" hidden>Desligar</button>
+      </div>
+      <p id="accSyncTxt" style="margin:12px 0 0"></p>
+    </div>
+    <div class="setting">
+      <h3>Cópia de segurança</h3>
+      <p>Os registos ficam guardados neste telemóvel e sincronizam sozinhos com o teu Google Drive. Aqui podes também descarregar uma cópia completa, com fotos, ou restaurar uma cópia (incluindo a da versão antiga da app).</p>
+      <div class="row">
+        <button class="txt-btn primary" id="exportBtn">Guardar cópia</button>
+        <button class="txt-btn" id="importBtn">Restaurar cópia</button>
+      </div>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="setting">
+      <h3>Cópias no Google Drive</h3>
+      <p>Além da sincronização, guarda uma cópia legível na pasta “Work Notes – cópias” do teu Google Drive (a pasta é criada na primeira cópia). Com a cópia automática ligada, é feita no máximo uma por dia, quando crias, alteras ou apagas um registo. Ficam guardadas as 10 mais recentes.</p>
+      <label class="toggle"><input type="checkbox" id="autoDrive"> Cópia automática diária</label>
+      <div class="row" style="margin-top:12px">
+        <button class="txt-btn primary" id="driveBtn">Guardar no Drive agora</button>
+      </div>
+      <p id="driveStatus" style="margin:12px 0 0"></p>
+      <p style="margin:6px 0 0"><a id="driveLink" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">Abrir o Google Drive</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="selbar" id="selbar" hidden>
+  <b id="selCount"></b>
+  <button id="selMove">Mover</button><button id="selPin">Fixar</button><button id="selDel">Apagar</button><button id="selX" aria-label="Sair da seleção">✕</button>
+</div>
+<div class="viewer" id="viewer" role="dialog" aria-label="Imagem"><img id="viewerImg" alt=""></div>
+<div class="dlg-wrap" id="dlgWrap" role="dialog" aria-modal="true" aria-labelledby="dlgMsg"><div class="dlg">
+  <p id="dlgMsg"></p><input id="dlgInput" type="text" autocomplete="off" enterkeyhint="done">
+  <div class="btns"><button class="txt-btn" id="dlgNo">Cancelar</button><button class="txt-btn primary" id="dlgYes">OK</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  // ---------- Utilitários ----------
+  const $ = (id) => document.getElementById(id);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const norm = (s) => (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const fmtDate = (t) => new Date(t).toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" });
+  const memory = { entries: [], groups: [] };
+  const groupName = (id) => (memory.groups.find((g) => g.id === id) || {}).name || "Sem lista";
+  memory.folders = [];
+  const byName = (a, b) => a.name.localeCompare(b.name, "pt");
+  const sortGroups = () => memory.groups.sort((a, b) => a.name.localeCompare(b.name, "pt"));
+  const imgSrc = (x) => (typeof x === "string" && x.startsWith("data:")) ? x : (window.WN ? WN.imgURL(x) : "_blob/" + x);
+
+
+  // Janelas próprias (mais bonitas e consistentes do que as do navegador)
+  function dialog(msg, opts) {
+    return new Promise((res) => {
+      const w = $("dlgWrap"), inp = $("dlgInput"), yes = $("dlgYes"), no = $("dlgNo");
+      $("dlgMsg").textContent = msg;
+      inp.hidden = !opts.input; inp.value = opts.value || "";
+      yes.textContent = opts.ok || "OK"; yes.className = "txt-btn primary" + (opts.danger ? " danger" : "");
+      const done = (v) => { w.classList.remove("open"); yes.onclick = no.onclick = inp.onkeydown = w.onclick = null; res(v); };
+      yes.onclick = () => done(opts.input ? inp.value : true);
+      no.onclick = () => done(opts.input ? null : false);
+      w.onclick = (e) => { if (e.target === w) done(opts.input ? null : false); };
+      inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); done(inp.value); } };
+      w.classList.add("open");
+      setTimeout(() => (opts.input ? inp : yes).focus(), 30);
+    });
+  }
+  const askText = (msg, value) => dialog(msg, { input: true, value, ok: "Guardar" });
+  const askConfirm = (msg, ok, danger) => dialog(msg, { ok: ok || "OK", danger });
+
+  let toastT;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  function highlight(el, text, query) {
+    el.textContent = "";
+    if (!query) { el.textContent = text; return; }
+    const n = norm(text), q = norm(query);
+    let i = 0, pos;
+    while (q && (pos = n.indexOf(q, i)) !== -1) {
+      if (pos > i) el.append(text.slice(i, pos));
+      const m = document.createElement("mark"); m.textContent = text.slice(pos, pos + q.length); el.append(m);
+      i = pos + q.length;
+    }
+    if (i < text.length) el.append(text.slice(i));
+  }
+  function snippet(text, query) {
+    const flat = (text || "").replace(/\s+/g, " ").trim();
+    if (!query) return flat.slice(0, 160);
+    const pos = norm(flat).indexOf(norm(query));
+    if (pos < 0) return flat.slice(0, 160);
+    const start = Math.max(0, pos - 50);
+    return (start > 0 ? "…" : "") + flat.slice(start, start + 170);
+  }
+
+  function resizeToBlob(src) {
+    return new Promise((res) => {
+      const isFile = src instanceof Blob;
+      const url = isFile ? URL.createObjectURL(src) : src;
+      const img = new Image();
+      img.onload = () => {
+        const max = 1400; let { width: w, height: h } = img;
+        const k = Math.min(1, max / Math.max(w, h)); w = Math.round(w * k); h = Math.round(h * k);
+        const c = document.createElement("canvas"); c.width = w; c.height = h;
+        c.getContext("2d").drawImage(img, 0, 0, w, h);
+        if (isFile) URL.revokeObjectURL(url);
+        c.toBlob((b) => res(b), "image/jpeg", 0.82);
+      };
+      img.onerror = () => { if (isFile) URL.revokeObjectURL(url); res(null); };
+      img.src = url;
+    });
+  }
+  const blobToDataURL = (b) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(b); });
+
+  // ---------- Dados (no telemóvel, sincronizados com o Google Drive) ----------
+  let db = null, assets = null, col = null, cloudState = "loading"; // loading | ready | off
+  let firstSnap = false;
+  let driveFolder = "";
+  function syncDriveLink() {
+    const a = document.getElementById("driveLink"); if (!a) return;
+    a.href = driveFolder ? "https://drive.google.com/drive/folders/" + driveFolder : "https://drive.google.com/drive/my-drive";
+    a.textContent = driveFolder ? "Abrir a pasta no Drive" : "Abrir o Google Drive";
+  }
+
+  async function uploadImage(src) {
+    if (!assets) throw new Error("no-assets");
+    const blob = await resizeToBlob(src);
+    if (!blob) return null;
+    const r = await assets.upload(blob);
+    return r.id;
+  }
+  const entryBody = (e) => ({ kind: "entry", title: e.title || "", text: e.text || "", groupId: e.groupId || "", images: e.images || [], created: e.created || Date.now(), updated: e.updated || Date.now(), pinned: !!e.pinned, done: !!e.done });
+  const saveEntry = (e) => queueOp(e.id, entryBody(e));
+  const saveGroup = (g) => queueOp(g.id, { kind: "group", name: g.name, folderId: g.folderId || "", noTitle: !!g.noTitle });
+  const noTitleList = (gid) => !!memory.groups.find((g) => g.id === gid)?.noTitle;
+  const firstLine = (t) => (t || "").trim().split(/\n/)[0].slice(0, 120);
+  const restText = (t) => (t || "").trim().split(/\n/).slice(1).join("\n");
+  const saveFolder = (f) => queueOp(f.id, { kind: "folder", name: f.name });
+  const removeDoc = (id) => queueOp(id, null);
+
+  // ---------- Modo sem internet ----------
+  // Cada alteração entra primeiro numa fila guardada no telemóvel (IndexedDB) e é enviada
+  // para a nuvem logo que haja ligação. Uma cópia dos registos também fica no telemóvel.
+  const isData = (x) => typeof x === "string" && x.startsWith("data:");
+  let outbox = [], flushing = false, me = "", lastSyncOk = true;
+  const kv = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res) => {
+      try { const r = indexedDB.open("wn-offline", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch { res(null); }
+    }));
+    return {
+      async get(k) { const d = await open(); if (!d) return null; return new Promise((res) => { try { const q = d.transaction("kv").objectStore("kv").get(k); q.onsuccess = () => res(q.result ?? null); q.onerror = () => res(null); } catch { res(null); } }); },
+      async set(k, v) { const d = await open(); if (!d) return; return new Promise((res) => { try { const t = d.transaction("kv", "readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = () => res(); t.onerror = () => res(); } catch { res(); } }); }
+    };
+  })();
+  const userKey = (k) => k + ":" + (me || "?");
+  const saveOutbox = () => kv.set(userKey("outbox"), outbox.map(({ docId, body, tries }) => ({ docId, body, tries: tries || 0 })));
+  let cacheT;
+  function saveCache() {
+    clearTimeout(cacheT);
+    cacheT = setTimeout(() => { if (me) kv.set(userKey("cache"), { entries: memory.entries, groups: memory.groups, folders: memory.folders, driveFolder, at: Date.now() }); }, 400);
+  }
+  function queueOp(docId, body) {
+    outbox = outbox.filter((o) => o.docId !== docId);
+    outbox.push({ docId, body, tries: 0 });
+    saveOutbox(); saveCache(); renderSync();
+    flush();
+    return Promise.resolve();
+  }
+  function applyOverlay(entries, groups, folders) {
+    for (const o of outbox) {
+      const drop = (arr) => { const i = arr.findIndex((x) => x.id === o.docId); if (i >= 0) arr.splice(i, 1); };
+      drop(entries); drop(groups); drop(folders);
+      const b = o.body; if (!b) continue;
+      if (b.kind === "entry") entries.push({ ...b, id: o.docId, images: Array.isArray(b.images) ? b.images : [] });
+      else if (b.kind === "group") groups.push({ id: o.docId, name: b.name || "Lista", folderId: b.folderId || "", noTitle: !!b.noTitle });
+      else if (b.kind === "folder") folders.push({ id: o.docId, name: b.name || "Pasta" });
+    }
+  }
+  const timeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej({ code: "timeout" }), ms))]);
+  const online = () => navigator.onLine !== false;
+  async function flush() {
+    if (flushing || !col || !outbox.length) { renderSync(); return; }
+    flushing = true; renderSync();
+    let sent = 0;
+    try {
+      while (outbox.length) {
+        const op = outbox[0];
+        let body = op.body;
+        if (body && body.kind === "entry" && (body.images || []).some(isData)) {
+          if (!assets) break;
+          const imgs = [];
+          for (const x of body.images) imgs.push(isData(x) ? await timeout(uploadImage(x), 60000) : x);
+          body = { ...body, images: imgs };
+          const local = memory.entries.find((x) => x.id === op.docId);
+          if (local) local.images = (local.images || []).map((x) => { const i = op.body.images.indexOf(x); return i >= 0 ? imgs[i] : x; });
+          if (outbox.includes(op)) op.body = body;
+        }
+        try {
+          await timeout(body ? col.doc(op.docId).set(body) : col.doc(op.docId).delete(), 20000);
+        } catch (err) {
+          const c = err?.code;
+          if (c === "invalid_argument" || c === "quota_exceeded" || (++op.tries >= 8 && online())) {
+            outbox = outbox.filter((o) => o !== op); saveOutbox();
+            toast(c === "quota_exceeded" ? "A base de dados está cheia: uma alteração não foi guardada" : "Uma alteração não foi aceite pela nuvem e foi descartada");
+            continue;
+          }
+          throw err;
+        }
+        outbox = outbox.filter((o) => o !== op); sent++;
+        saveOutbox();
+      }
+      lastSyncOk = true;
+
+    } catch { lastSyncOk = false; saveOutbox(); }
+    finally { flushing = false; saveCache(); renderSync(); }
+  }
+  let wasSyncing = false;
+  function renderSync() {
+    const bar = $("syncBar"); if (!bar) return;
+    const st = window.WN ? WN.state() : { online: online(), pending: 0, connected: false, configured: false };
+    const n = st.pending + outbox.length, what = n === 1 ? "1 alteração" : n + " alterações";
+    const btn = $("syncBtn"); btn.hidden = true;
+    let txt = "", busy = false;
+    if (!st.online) txt = n && st.account ? "Sem internet · " + what + " por enviar, sincroniza sozinha quando voltar a ligação" : "Sem internet · podes continuar a trabalhar, fica tudo guardado no telemóvel";
+    else if (!st.configured) txt = "";
+    else if (st.blocked) { txt = st.blocked; btn.hidden = false; btn.textContent = "Ligar"; }
+    else if (!st.connected && !st.account) { txt = "Liga a tua conta Google para sincronizar e ver o calendário"; btn.hidden = false; btn.textContent = "Ligar"; }
+    else if (!st.connected) { txt = "A ligação à conta Google expirou" + (n ? " · " + what + " por enviar" : ""); btn.hidden = false; btn.textContent = "Voltar a ligar"; }
+    else if (st.syncing) { txt = "A sincronizar…"; busy = true; }
+    else if (st.error) txt = st.error;
+    else if (n) { txt = "Por enviar: " + what + "…"; busy = true; }
+    bar.hidden = !txt; $("syncTxt").textContent = txt; bar.classList.toggle("busy", busy);
+    if (wasSyncing && !st.syncing && !n && st.connected && !st.error) toast("Tudo sincronizado ✓");
+    wasSyncing = !!st.syncing;
+    // definições
+    const acc = $("accTxt"); if (!acc) return;
+    $("accConnect").hidden = st.connected; $("accConnect").textContent = st.account ? "Voltar a ligar" : "Ligar conta Google";
+    $("accSync").hidden = !st.connected; $("accOut").hidden = !st.account;
+    acc.textContent = !st.configured ? "Falta configurar o Client ID da Google no ficheiro config.js (vê o guia de instalação)."
+      : st.account ? "Ligada como " + (st.account.name ? st.account.name + " · " : "") + (st.account.email || "") + (st.connected ? "" : " (ligação expirada)")
+      : "Liga a tua conta Google para sincronizar os registos entre telemóveis e para veres o teu calendário. Sem ligação, a app funciona na mesma e guarda tudo no telemóvel.";
+    $("accSyncTxt").textContent = st.lastSync ? "Última sincronização: " + new Date(st.lastSync).toLocaleString("pt-PT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+    if (st.account) {
+      $("dName").textContent = st.account.name || "Work Notes";
+      $("dMail").textContent = st.account.email || "";
+      if (st.account.name) $("avatar").textContent = st.account.name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+    }
+  }
+  window.addEventListener("wn-sync", renderSync);
+  window.addEventListener("wn-msg", (e) => toast(e.detail));
+  $("syncBtn").onclick = () => WN.connect();
+  $("accConnect").onclick = () => WN.connect();
+  $("accSync").onclick = () => { WN.sync(); toast("A sincronizar…"); };
+  $("accOut").onclick = async () => { if (await askConfirm("Desligar a conta Google? Os registos continuam neste telemóvel.", "Desligar", true)) { WN.disconnect(); renderSync(); } };
+  window.addEventListener("online", () => { renderSync(); if (!col && window.claude?.use) initCloud(); else flush(); });
+  window.addEventListener("offline", renderSync);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") flush(); });
+  setInterval(flush, 30000);
+  async function loadOffline(uid) {
+    me = uid;
+    const [ob, cache] = await Promise.all([kv.get(userKey("outbox")), kv.get(userKey("cache"))]);
+    if (Array.isArray(ob)) { const ids = new Set(outbox.map((o) => o.docId)); outbox = [...ob.filter((o) => !ids.has(o.docId)), ...outbox]; }
+    if (cache && cloudState !== "ready") {
+      memory.entries = cache.entries || []; memory.groups = cache.groups || []; memory.folders = cache.folders || [];
+      applyOverlay(memory.entries, memory.groups, memory.folders);
+      if (cache.driveFolder) { driveFolder = cache.driveFolder; syncDriveLink(); }
+      cloudState = "ready"; renderChips(); renderList();
+    }
+    renderSync();
+  }
+  function dropAssets(ids) {
+    if (!assets) return;
+    const used = new Set(memory.entries.flatMap((e) => e.images || []));
+    ids.forEach((id) => { if (id && !id.startsWith?.("data:") && !used.has(id)) assets.delete(id).catch(() => {}); });
+  }
+
+  async function initCloud() {
+    try {
+      const [u, d, a] = await Promise.all([claude.use("user"), claude.use("db"), claude.use("assets")]);
+      const uid = u ? await u.id() : null;
+      if (uid) { try { localStorage.setItem("wn-last-user", uid); } catch {} if (uid !== me) await loadOffline(uid); }
+      if (u) u.me().then((p) => {
+        const name = p?.name || "", mail = p?.email || "";
+        if (name) { $("dName").textContent = name; $("avatar").textContent = name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase(); }
+        $("dMail").textContent = mail;
+      }).catch(() => {});
+      if (!d || !uid) { if (cloudState !== "ready") { cloudState = "off"; renderList(); } return; }
+      db = d; assets = a;
+      col = db.collection("data/users/" + uid);
+      subscribe();
+      flush();
+    } catch { if (cloudState !== "ready") { cloudState = "off"; renderList(); } }
+  }
+  let unsubSnap = null;
+  function subscribe() {
+    if (unsubSnap) { try { unsubSnap(); } catch {} }
+    unsubSnap = col.onSnapshot((snap) => {
+        const entries = [], groups = [], folders = [];
+        snap.docs.forEach((s) => {
+          const v = s.data() || {};
+          if (v.kind === "entry") entries.push({ ...v, id: s.id, images: Array.isArray(v.images) ? v.images : [] });
+          else if (v.kind === "group") groups.push({ id: s.id, name: v.name || "Lista", folderId: v.folderId || "", noTitle: !!v.noTitle });
+          else if (v.kind === "folder") folders.push({ id: s.id, name: v.name || "Pasta" });
+          else if (v.kind === "cfg" && s.id === "cfg") { driveFolder = v.driveFolder || ""; syncDriveLink(); }
+        });
+        applyOverlay(entries, groups, folders);
+        memory.entries = entries; memory.groups = groups; memory.folders = folders;
+        cloudState = "ready"; saveCache();
+        renderChips(); renderList();
+        if (!firstSnap) { firstSnap = true; migrateLocal(); }
+        if ($("viewSheet").classList.contains("open") && viewingId) {
+          if (memory.entries.some((e) => e.id === viewingId)) openView(viewingId, true); else close("viewSheet");
+        }
+        if ($("setSheet").classList.contains("open")) renderGroupList();
+      }, (err) => {
+        if (err?.code === "revoked") { toast("Perdeste o acesso a esta app."); return; }
+        if (cloudState !== "ready") { cloudState = "off"; renderList(); }
+        // volta a ligar sozinho: logo que haja internet, ou daqui a 15 s
+        const again = () => { window.removeEventListener("online", again); clearTimeout(t); subscribe(); };
+        const t = setTimeout(again, 15000); window.addEventListener("online", again);
+      });
+  }
+
+  // Passa registos antigos guardados só no telemóvel para a nuvem
+  async function migrateLocal() {
+    try {
+      if (localStorage.getItem("wn-migrated")) return;
+    } catch {}
+    let local = { entries: [], groups: [] };
+    try {
+      local = await new Promise((res) => {
+        const r = indexedDB.open("arquivo", 1);
+        r.onupgradeneeded = () => { r.transaction.abort(); };
+        r.onerror = () => res({ entries: [], groups: [] });
+        r.onsuccess = () => {
+          const idb = r.result;
+          if (!idb.objectStoreNames.contains("entries")) { idb.close(); return res({ entries: [], groups: [] }); }
+          const t = idb.transaction(["entries", "groups"]);
+          const qe = t.objectStore("entries").getAll(), qg = t.objectStore("groups").getAll();
+          t.oncomplete = () => { idb.close(); res({ entries: qe.result || [], groups: qg.result || [] }); };
+          t.onerror = () => res({ entries: [], groups: [] });
+        };
+      });
+    } catch {}
+    if (local.entries.length || local.groups.length) {
+      toast("A passar os registos deste telemóvel para a nuvem…");
+      await importData(local);
+      toast("Registos passados para a nuvem");
+    }
+    try { localStorage.setItem("wn-migrated", "1"); } catch {}
+  }
+
+  async function importData(obj) {
+    for (const f of obj.folders || []) {
+      if (!f?.id || !f.name) continue;
+      await saveFolder({ id: String(f.id), name: String(f.name) });
+    }
+    for (const g of obj.groups || []) {
+      if (!g?.id || !g.name) continue;
+      await saveGroup({ id: String(g.id), name: String(g.name), folderId: g.folderId ? String(g.folderId) : "" });
+    }
+    for (const e of obj.entries || []) {
+      if (!e?.id) continue;
+      const ids = [];
+      for (const im of e.images || []) {
+        if (typeof im !== "string") continue;
+        if (im.startsWith("data:")) { try { const id = await uploadImage(im); if (id) ids.push(id); } catch {} }
+        else ids.push(im);
+      }
+      await saveEntry({ ...e, id: String(e.id), images: ids });
+    }
+  }
+
+  // ---------- Estado ----------
+  let activeGroup = "today", query = "", editing = null, viewingId = null;
+
+  // ---------- Lista principal ----------
+  const ICON = {
+    all: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+    clock: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    cal: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+    recent: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    none: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 14h5l1 2h4l1-2h5"/></svg>',
+    list: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>',
+    dots: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+    chev: '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+  const RECENT_MS = 7 * 864e5;
+  const isRecent = (e) => Date.now() - (e.updated || 0) < RECENT_MS;
+  let closedFolders = new Set();
+  try { closedFolders = new Set(JSON.parse(localStorage.getItem("wn-closed") || "[]")); } catch {}
+  const saveClosed = () => { try { localStorage.setItem("wn-closed", JSON.stringify([...closedFolders])); } catch {} };
+
+  function viewName(v) {
+    if (v === "all") return "Todos os registos";
+    if (v === "recent") return "Recentes";
+    if (v === "today") return "O Meu Dia";
+    if (v === "cal") return "Calendário";
+    if (v === "") return "Sem lista";
+    return groupName(v);
+  }
+  function selectView(v) {
+    activeGroup = v; picked.clear();
+    if (v === "cal") startCal(); if (v === "today") startToday(); closeDrawer(); renderChips(); renderList(); window.scrollTo(0, 0);
+  }
+  function dItem(view, icon, label, count) {
+    const b = document.createElement("button"); b.className = "d-item";
+    b.setAttribute("aria-current", String(activeGroup === view));
+    const ic = document.createElement("span"); ic.className = "ic"; ic.innerHTML = icon;
+    const l = document.createElement("span"); l.className = "lbl"; l.textContent = label;
+    const n = document.createElement("span"); n.className = "n"; n.textContent = count ? count : "";
+    b.append(ic, l, n); b.onclick = () => selectView(view);
+    const g = memory.groups.find((x) => x.id === view);
+    if (g) longPress(b, () => listMenu(g));
+    return b;
+  }
+  function longPress(el, fn) {
+    let t = null, fired = false, sx = 0, sy = 0;
+    const cancel = () => clearTimeout(t);
+    el.addEventListener("pointerdown", (e) => { fired = false; sx = e.clientX; sy = e.clientY; cancel(); t = setTimeout(() => { fired = true; try { navigator.vibrate?.(30); } catch {} fn(); }, 600); });
+    el.addEventListener("pointermove", (e) => { if (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10) cancel(); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => el.addEventListener(ev, cancel));
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+    el.addEventListener("click", (e) => { if (fired) { e.stopImmediatePropagation(); e.preventDefault(); fired = false; } }, true);
+  }
+  const countIn = (gid) => memory.entries.filter((e) => (e.groupId || "") === gid).length;
+
+  function renderChips() { // desenha o menu lateral e o título
+    $("viewTitle").textContent = cloudState === "ready" ? viewName(activeGroup) : "Work Notes";
+    $("listMenu").hidden = !(cloudState === "ready" && memory.groups.some((g) => g.id === activeGroup));
+    const w = $("dScroll"); w.textContent = "";
+    if (cloudState !== "ready") return;
+    w.append(dItem("today", ICON.recent, "O Meu Dia", todayState === "ok" ? todayEvents.length : 0));
+    w.append(dItem("recent", ICON.clock, "Recentes", memory.entries.filter(isRecent).length));
+    w.append(dItem("cal", ICON.cal, "Calendário", 0));
+    if (memory.entries.some((e) => !e.groupId || !memory.groups.some((g) => g.id === e.groupId)))
+      w.append(dItem("", ICON.none, "Sem lista", memory.entries.filter((e) => !e.groupId || !memory.groups.some((g) => g.id === e.groupId)).length));
+    const sep = document.createElement("div"); sep.className = "d-sep"; w.append(sep);
+
+    const folderIds = new Set(memory.folders.map((f) => f.id));
+    sortGroups().filter((g) => !folderIds.has(g.folderId)).forEach((g) => w.append(dItem(g.id, ICON.list, g.name, countIn(g.id))));
+
+    [...memory.folders].sort(byName).forEach((f) => {
+      const head = document.createElement("div"); head.className = "f-head" + (closedFolders.has(f.id) ? " closed" : "");
+      const name = document.createElement("button"); name.className = "fname"; name.textContent = f.name;
+      const more = document.createElement("button"); more.className = "ib"; more.innerHTML = ICON.dots; more.setAttribute("aria-label", "Opções da pasta " + f.name);
+      const chev = document.createElement("button"); chev.className = "ib"; chev.innerHTML = ICON.chev;
+      chev.setAttribute("aria-label", closedFolders.has(f.id) ? "Abrir pasta" : "Fechar pasta");
+      chev.setAttribute("aria-expanded", String(!closedFolders.has(f.id)));
+      const toggle = () => { closedFolders.has(f.id) ? closedFolders.delete(f.id) : closedFolders.add(f.id); saveClosed(); renderChips(); };
+      name.onclick = toggle; chev.onclick = toggle;
+      more.onclick = () => folderMenu(f);
+      longPress(name, () => folderMenu(f));
+      head.append(name, more, chev); w.append(head);
+      if (!closedFolders.has(f.id)) {
+        const body = document.createElement("div"); body.className = "f-body";
+        const lists = sortGroups().filter((g) => g.folderId === f.id);
+        if (!lists.length) { const e = document.createElement("div"); e.className = "f-empty"; e.textContent = "Pasta vazia. Usa ⋮ para adicionar uma lista."; body.append(e); }
+        lists.forEach((g) => body.append(dItem(g.id, ICON.list, g.name, countIn(g.id))));
+        w.append(body);
+      }
+    });
+  }
+
+  // Menu lateral
+  function openDrawer() { renderChips(); $("drawer").classList.add("open"); $("backdrop").classList.add("open"); $("menuBtn").setAttribute("aria-expanded", "true"); }
+  function closeDrawer() { $("drawer").classList.remove("open"); $("backdrop").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false"); }
+  $("menuBtn").onclick = openDrawer;
+  $("backdrop").onclick = closeDrawer;
+  let tx = null;
+  $("drawer").addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  $("drawer").addEventListener("touchend", (e) => { if (tx !== null && tx - e.changedTouches[0].clientX > 60) closeDrawer(); tx = null; });
+
+  // Menu de ações (folha inferior)
+  function actionSheet(title, actions) {
+    const as = $("as"); as.textContent = "";
+    const h = document.createElement("h4"); h.textContent = title; as.append(h);
+    actions.forEach((a) => {
+      const b = document.createElement("button"); b.textContent = a.label; b.setAttribute("role", "menuitem");
+      if (a.danger) b.className = "danger"; if (a.current) b.classList.add("cur");
+      b.onclick = () => { $("asWrap").classList.remove("open"); a.run(); };
+      as.append(b);
+    });
+    const c = document.createElement("button"); c.textContent = "Cancelar"; c.style.color = "var(--muted)";
+    c.onclick = () => $("asWrap").classList.remove("open"); as.append(c);
+    $("asWrap").classList.add("open");
+  }
+  $("asWrap").onclick = (e) => { if (e.target === $("asWrap")) $("asWrap").classList.remove("open"); };
+
+  function folderMenu(f) {
+    actionSheet(f.name, [
+      { label: "Nova lista nesta pasta", run: async () => { const g = await newGroup(f.id); if (g) { closedFolders.delete(f.id); saveClosed(); selectView(g.id); } } },
+      { label: "Mudar o nome da pasta", run: async () => {
+        const v = (await askText("Novo nome da pasta:", f.name) || "").trim(); if (!v) return;
+        try { await saveFolder({ id: f.id, name: v }); f.name = v; renderChips(); } catch { toast("Não foi possível mudar o nome"); }
+      } },
+      { label: "Apagar pasta", danger: true, run: async () => {
+        if (!(await askConfirm("Apagar a pasta “" + f.name + "”? As listas e os registos não são apagados.", "Apagar", true))) return;
+        try {
+          for (const g of memory.groups) if (g.folderId === f.id) { g.folderId = ""; await saveGroup(g); }
+          await removeDoc(f.id);
+          memory.folders = memory.folders.filter((x) => x.id !== f.id); renderChips();
+        } catch { toast("Não foi possível apagar a pasta"); }
+      } }
+    ]);
+  }
+  function listMenu(g) {
+    actionSheet(g.name, [
+      { label: "Mudar o nome da lista", run: async () => {
+        const v = (await askText("Novo nome da lista:", g.name) || "").trim(); if (!v) return;
+        try { await saveGroup({ ...g, name: v }); g.name = v; renderChips(); renderList(); } catch { toast("Não foi possível mudar o nome"); }
+      } },
+      { label: g.noTitle ? "Mostrar o campo Título" : "Só texto (esconder o Título)", run: async () => {
+        try { await saveGroup({ ...g, noTitle: !g.noTitle }); g.noTitle = !g.noTitle; toast(g.noTitle ? "Nesta lista só escreves o texto" : "O campo Título voltou"); renderList(); } catch { toast("Não foi possível mudar"); }
+      } },
+      { label: "Mover para pasta", run: () => {
+        const opts = [...memory.folders].sort(byName).map((f) => ({ label: f.name, current: g.folderId === f.id, run: () => moveList(g, f.id) }));
+        opts.push({ label: "Fora de pastas", current: !g.folderId || !memory.folders.some((f) => f.id === g.folderId), run: () => moveList(g, "") });
+        opts.push({ label: "+ Nova pasta", run: async () => { const f = await newFolder(); if (f) moveList(g, f.id); } });
+        actionSheet("Mover “" + g.name + "” para", opts);
+      } },
+      { label: "Apagar lista", danger: true, run: async () => {
+        if (!(await askConfirm("Apagar a lista “" + g.name + "”? Os registos não são apagados e passam para “Sem lista”.", "Apagar", true))) return;
+        try {
+          for (const e of memory.entries) if (e.groupId === g.id) { e.groupId = ""; await saveEntry(e); }
+          await removeDoc(g.id);
+          memory.groups = memory.groups.filter((x) => x.id !== g.id);
+          activeGroup = "all"; renderChips(); renderList();
+        } catch { toast("Não foi possível apagar a lista"); }
+      } }
+    ]);
+  }
+  async function moveList(g, folderId) {
+    try { await saveGroup({ ...g, folderId }); g.folderId = folderId; if (folderId) closedFolders.delete(folderId), saveClosed(); renderChips(); toast("Lista movida"); }
+    catch { toast("Não foi possível mover a lista"); }
+  }
+  $("listMenu").onclick = () => { const g = memory.groups.find((x) => x.id === activeGroup); if (g) listMenu(g); };
+
+  function matches(e) {
+    if (activeGroup === "today") { /* pesquisa em todos os registos */ }
+    else if (activeGroup === "recent") { if (!isRecent(e)) return false; }
+    else if (activeGroup === "") { if (e.groupId && memory.groups.some((g) => g.id === e.groupId)) return false; }
+    else if (activeGroup !== "all" && (e.groupId || "") !== activeGroup) return false;
+    if (!query) return true;
+    const q = norm(query);
+    return norm(e.title).includes(q) || norm(e.text).includes(q) || norm(groupName(e.groupId)).includes(q);
+  }
+
+  function renderList() {
+    const main = $("main"); main.textContent = "";
+    $("fab").hidden = cloudState !== "ready"; $("fabLbl").textContent = "Novo registo"; $("selbar").hidden = true;
+    $("count").textContent = cloudState === "ready" && memory.entries.length ? memory.entries.length : "";
+    if (cloudState === "loading") { main.innerHTML = '<div class="empty">A carregar os teus registos…</div>'; return; }
+    if (cloudState === "off") {
+      main.innerHTML = '<div class="empty"><strong>Não foi possível abrir os registos</strong>Não foi possível abrir os dados guardados neste telemóvel. Fecha a app e volta a abri-la.</div>';
+      return;
+    }
+    if (activeGroup === "cal") { $("count").textContent = ""; $("fab").hidden = !mcp; $("fabLbl").textContent = "Novo evento"; renderCalendar(main); return; }
+    if (activeGroup === "today" && !query) { $("count").textContent = ""; $("fab").hidden = !mcp; $("fabLbl").textContent = "Novo evento"; renderToday(main); return; }
+    if (!["all", "recent", "", "today"].includes(activeGroup) && !memory.groups.some((g) => g.id === activeGroup)) { activeGroup = "all"; renderChips(); }
+    const items = memory.entries.filter(matches).sort(sorter());
+    $("count").textContent = items.filter((x) => !x.done).length || "";
+
+    if (!memory.entries.length) {
+      main.innerHTML = '<div class="empty"><strong>Ainda não há registos</strong>Toca em “Novo registo” para guardar o primeiro. Fica guardado na tua conta, por isso não se perde se apagares a app.</div>';
+      return;
+    }
+    if (!items.length) {
+      const d = document.createElement("div"); d.className = "empty";
+      const s = document.createElement("strong");
+      s.textContent = query ? "Nada encontrado para “" + query + "”" : (activeGroup === "recent" ? "Nada alterado nos últimos 7 dias" : "Esta lista está vazia");
+      d.append(s, query ? "Experimenta outra palavra, ou abre “Todos os registos” no menu ☰." : "Toca em “Novo registo” para adicionar um aqui.");
+      main.append(d); return;
+    }
+
+    const sb = document.createElement("div"); sb.className = "sortbar";
+    const sl = document.createElement("label"); sl.textContent = "Ordenar"; sl.htmlFor = "sortSel";
+    const ss = document.createElement("select"); ss.id = "sortSel";
+    [["updated", "Alterados recentemente"], ["created", "Criados recentemente"], ["az", "Nome (A–Z)"], ["za", "Nome (Z–A)"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; ss.append(o); });
+    ss.value = sortMode; ss.onchange = () => { sortMode = ss.value; try { localStorage.setItem("wn-sort", sortMode); } catch {} renderList(); };
+    sb.append(sl, ss); main.append(sb);
+    const sections = [];
+    if (activeGroup === "all" && !query && memory.groups.length) {
+      const by = new Map();
+      items.forEach((e) => { const k = e.groupId || ""; if (!by.has(k)) by.set(k, []); by.get(k).push(e); });
+      [...by.keys()].sort((a, b) => (a === "") - (b === "") || groupName(a).localeCompare(groupName(b), "pt"))
+        .forEach((k) => sections.push([groupName(k), by.get(k)]));
+    } else {
+      if (query) {
+        const h = document.createElement("div"); h.className = "group-head";
+        h.textContent = items.length === 1 ? "1 resultado" : items.length + " resultados";
+        main.append(h);
+      }
+      sections.push([null, items]);
+    }
+    sections.forEach(([title, list]) => {
+      if (title) { const h = document.createElement("div"); h.className = "group-head"; h.textContent = title; main.append(h); }
+      const act = title ? list : list.filter((e) => !e.done), fin = title ? [] : list.filter((e) => e.done);
+      if (act.length) { const ul = document.createElement("div"); ul.className = "list"; act.forEach((e) => ul.append(renderItem(e))); main.append(ul); }
+      if (fin.length) {
+        const hd = document.createElement("button"); hd.className = "done-head"; hd.setAttribute("aria-expanded", String(doneOpen));
+        hd.innerHTML = '<span class="dchev">›</span>'; hd.append("Concluídas ", Object.assign(document.createElement("span"), { className: "dn", textContent: fin.length }));
+        hd.onclick = () => { doneOpen = !doneOpen; try { localStorage.setItem("wn-done-open", doneOpen ? "1" : "0"); } catch {} renderList(); };
+        main.append(hd);
+        if (doneOpen) { const ul = document.createElement("div"); ul.className = "list"; fin.forEach((e) => ul.append(renderItem(e))); main.append(ul); }
+      }
+    });
+    syncSel();
+  }
+
+  let doneOpen = true; try { doneOpen = localStorage.getItem("wn-done-open") !== "0"; } catch {}
+  let sortMode = "updated"; try { sortMode = localStorage.getItem("wn-sort") || "updated"; } catch {}
+  const label = (e) => (e.title || firstLine(e.text) || "").toLocaleLowerCase("pt");
+  function sorter() {
+    const by = sortMode === "created" ? (a, b) => (b.created || 0) - (a.created || 0)
+      : sortMode === "az" ? (a, b) => label(a).localeCompare(label(b), "pt")
+      : sortMode === "za" ? (a, b) => label(b).localeCompare(label(a), "pt")
+      : (a, b) => (b.updated || 0) - (a.updated || 0);
+    return (a, b) => (!!a.done - !!b.done) || (!!b.pinned - !!a.pinned) || by(a, b);
+  }
+  // Seleção de vários registos
+  const picked = new Set();
+  function syncSel() {
+    for (const id of [...picked]) if (!memory.entries.some((e) => e.id === id)) picked.delete(id);
+    const on = picked.size > 0;
+    $("selbar").hidden = !on;
+    $("selCount").textContent = picked.size === 1 ? "1 selecionado" : picked.size + " selecionados";
+    if (on) $("fab").hidden = true;
+    const all = [...picked].map((id) => memory.entries.find((e) => e.id === id)).filter(Boolean);
+    $("selPin").textContent = all.length && all.every((e) => e.pinned) ? "Desafixar" : "Fixar";
+  }
+  function togglePick(id) { picked.has(id) ? picked.delete(id) : picked.add(id); renderList(); }
+  $("selX").onclick = () => { picked.clear(); renderList(); };
+  $("selPin").onclick = async () => {
+    const list = [...picked].map((id) => memory.entries.find((e) => e.id === id)).filter(Boolean);
+    const val = !list.every((e) => e.pinned);
+    try { for (const e of list) { e.pinned = val; await saveEntry(e); } toast(val ? "Fixados no topo" : "Desafixados"); }
+    catch { toast("Não foi possível alterar todos"); }
+    picked.clear(); renderList();
+  };
+  $("selDel").onclick = async () => {
+    const list = [...picked].map((id) => memory.entries.find((e) => e.id === id)).filter(Boolean);
+    if (!list.length || !(await askConfirm("Apagar " + (list.length === 1 ? "1 registo" : list.length + " registos") + "? Esta ação não pode ser desfeita.", "Apagar", true))) return;
+    try {
+      for (const e of list) { await removeDoc(e.id); memory.entries = memory.entries.filter((x) => x.id !== e.id); dropAssets(e.images || []); }
+      toast(list.length === 1 ? "Registo apagado" : list.length + " registos apagados"); autoBackup();
+    } catch { toast("Alguns registos não foram apagados"); }
+    picked.clear(); renderChips(); renderList();
+  };
+  function pickList(title, onPick) {
+    const fids = new Set(memory.folders.map((f) => f.id));
+    const opts = [{ label: "Sem lista", run: () => onPick("") }];
+    sortGroups().filter((g) => !fids.has(g.folderId)).forEach((g) => opts.push({ label: g.name, run: () => onPick(g.id) }));
+    [...memory.folders].sort(byName).forEach((f) => sortGroups().filter((g) => g.folderId === f.id).forEach((g) => opts.push({ label: f.name + " › " + g.name, run: () => onPick(g.id) })));
+    actionSheet(title, opts);
+  }
+  $("selMove").onclick = () => pickList("Mover para", async (gid) => {
+    const list = [...picked].map((id) => memory.entries.find((e) => e.id === id)).filter(Boolean);
+    try { for (const e of list) { e.groupId = gid; e.updated = Date.now(); await saveEntry(e); } toast((list.length === 1 ? "1 registo movido" : list.length + " registos movidos") + " para " + groupName(gid)); autoBackup(); }
+    catch { toast("Alguns registos não foram movidos"); }
+    picked.clear(); renderChips(); renderList();
+  });
+
+  function renderItem(e) {
+    const b = document.createElement("button"); b.className = "item" + (picked.has(e.id) ? " picked" : "");
+    b.onclick = () => (picked.size ? togglePick(e.id) : openView(e.id));
+    longPress(b, () => togglePick(e.id));
+    let th;
+    if (e.images && e.images[0]) { th = document.createElement("img"); th.className = "thumb"; th.src = imgSrc(e.images[0]); th.alt = ""; th.loading = "lazy"; }
+    else { th = document.createElement("div"); th.className = "thumb none"; th.textContent = (e.title || e.text || "?").trim().charAt(0).toUpperCase() || "?"; }
+    const body = document.createElement("div"); body.className = "item-body";
+    const t = document.createElement("p"); t.className = "item-title"; highlight(t, e.title || firstLine(e.text) || "Sem título", query);
+    const snipSrc = e.title ? e.text : restText(e.text);
+    const s = document.createElement("p"); s.className = "item-snip"; highlight(s, snippet(snipSrc, query), query);
+    const m = document.createElement("div"); m.className = "item-meta";
+    m.textContent = groupName(e.groupId) + "  ·  " + fmtDate(e.updated) + (e.images?.length ? "  ·  " + e.images.length + (e.images.length === 1 ? " foto" : " fotos") : "");
+    body.append(t); if (snipSrc) body.append(s); body.append(m);
+    if (e.pinned) { const pn = document.createElement("span"); pn.className = "pin"; pn.textContent = "📌 "; m.prepend(pn); }
+    if (picked.size) { const pk = document.createElement("span"); pk.className = "pick"; pk.textContent = picked.has(e.id) ? "✓" : ""; b.append(pk); }
+    else {
+      const ck = document.createElement("span"); ck.className = "chk"; ck.setAttribute("role", "checkbox"); ck.setAttribute("aria-checked", String(!!e.done));
+      ck.setAttribute("aria-label", e.done ? "Marcar como por fazer" : "Marcar como concluída"); ck.tabIndex = 0;
+      ck.innerHTML = e.done ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : "";
+      const flip = async (ev) => { ev.stopPropagation(); ev.preventDefault(); try { navigator.vibrate?.(15); } catch {} e.done = !e.done; renderList(); try { await saveEntry(e); toast(e.done ? "Concluída ✓" : "De volta à lista"); } catch { e.done = !e.done; renderList(); toast("Não foi possível guardar"); } };
+      ck.addEventListener("click", flip); ck.addEventListener("pointerdown", (ev) => ev.stopPropagation());
+      ck.addEventListener("keydown", (ev) => { if (ev.key === " " || ev.key === "Enter") flip(ev); });
+      b.append(ck); if (e.done) b.classList.add("done");
+    }
+    b.append(th, body);
+    return b;
+  }
+
+  // ---------- Folhas ----------
+  const open = (id) => { $(id).classList.add("open"); document.body.style.overflow = "hidden"; };
+  const close = (id) => {
+    $(id).classList.remove("open");
+    if (!document.querySelector(".sheet.open")) document.body.style.overflow = "";
+  };
+
+  function openView(id, keepScroll) {
+    const e = memory.entries.find((x) => x.id === id); if (!e) return;
+    viewingId = id;
+    $("viewBarTitle").textContent = groupName(e.groupId);
+    const body = $("viewBody"); const top = body.scrollTop; body.textContent = "";
+    const h = document.createElement("h3"); h.className = "detail-title"; highlight(h, e.title || "Sem título", query);
+    const m = document.createElement("div"); m.className = "detail-meta"; m.textContent = "Atualizado a " + fmtDate(e.updated);
+    body.append(m);
+    if (e.title) body.insertBefore(h, m);
+    const act = document.createElement("div"); act.className = "vactions";
+    const bPin = document.createElement("button"); bPin.className = "txt-btn"; bPin.textContent = e.pinned ? "📌 Desafixar" : "📌 Fixar no topo";
+    bPin.onclick = async () => { try { e.pinned = !e.pinned; await saveEntry(e); toast(e.pinned ? "Fixado no topo" : "Desafixado"); openView(e.id, true); renderList(); } catch { toast("Não foi possível alterar"); } };
+    const bShare = document.createElement("button"); bShare.className = "txt-btn"; bShare.textContent = "Partilhar"; bShare.onclick = () => shareEntry(e);
+    const bMove = document.createElement("button"); bMove.className = "txt-btn"; bMove.textContent = "Mover";
+    bMove.onclick = () => pickList("Mover para", async (gid) => { try { e.groupId = gid; e.updated = Date.now(); await saveEntry(e); toast("Movido para " + groupName(gid)); openView(e.id, true); renderChips(); renderList(); } catch { toast("Não foi possível mover"); } });
+    act.append(bPin, bShare, bMove); body.append(act);
+    if (e.text) { const t = document.createElement("div"); t.className = "detail-text"; highlight(t, e.text, query); body.append(t); }
+    if (e.images?.length) {
+      const g = document.createElement("div"); g.className = "gallery";
+      e.images.forEach((x) => { const i = document.createElement("img"); i.src = imgSrc(x); i.alt = ""; i.onclick = () => showImage(imgSrc(x)); g.append(i); });
+      body.append(g);
+    }
+    if (keepScroll) { body.scrollTop = top; return; }
+    body.scrollTop = 0;
+    open("viewSheet");
+    const first = body.querySelector("mark");
+    if (first) setTimeout(() => first.scrollIntoView({ block: "center" }), 240);
+  }
+  $("viewBack").onclick = () => { viewingId = null; close("viewSheet"); };
+  $("viewEdit").onclick = () => { const e = memory.entries.find((x) => x.id === viewingId); if (e) openEdit(e); };
+
+  function showImage(src) { $("viewerImg").src = src; $("viewer").classList.add("open"); }
+  $("viewer").onclick = () => $("viewer").classList.remove("open");
+
+  function fillGroupSelect(sel) {
+    const s = $("fGroup"); s.textContent = "";
+    const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "Sem lista"; s.append(o0);
+    const fids = new Set(memory.folders.map((f) => f.id));
+    sortGroups().filter((g) => !fids.has(g.folderId)).forEach((g) => { const o = document.createElement("option"); o.value = g.id; o.textContent = g.name; s.append(o); });
+    [...memory.folders].sort(byName).forEach((f) => {
+      const lists = sortGroups().filter((g) => g.folderId === f.id); if (!lists.length) return;
+      const og = document.createElement("optgroup"); og.label = f.name;
+      lists.forEach((g) => { const o = document.createElement("option"); o.value = g.id; o.textContent = g.name; og.append(o); });
+      s.append(og);
+    });
+    s.value = sel || "";
+  }
+  function renderEditImgs() {
+    const w = $("fImgs"); w.textContent = "";
+    editing.images.forEach((x, i) => {
+      const f = document.createElement("figure");
+      const im = document.createElement("img"); im.src = imgSrc(x); im.alt = "";
+      const rm = document.createElement("button"); rm.className = "rm"; rm.type = "button"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remover imagem");
+      rm.onclick = () => { editing.removed.push(...editing.images.splice(i, 1)); renderEditImgs(); };
+      f.append(im, rm); w.append(f);
+    });
+    const add = document.createElement("button"); add.type = "button"; add.className = "add-img";
+    add.innerHTML = "<b>+</b>Foto"; add.onclick = () => $("fFile").click();
+    if (!assets && cloudState !== "ready") { add.disabled = true; add.innerHTML = "<b>–</b>Fotos indisponíveis"; }
+    w.append(add);
+  }
+  function openEdit(e) {
+    const isNew = !e;
+    editing = e ? { ...e, images: [...(e.images || [])] }
+                : { id: "e" + uid(), title: "", text: "", groupId: memory.groups.some((g) => g.id === activeGroup) ? activeGroup : "", images: [], created: Date.now() };
+    editing.added = []; editing.removed = []; editing.isNew = isNew;
+    $("editTitle").textContent = isNew ? "Novo registo" : "Editar registo";
+    $("fTitle").value = editing.title; $("fText").value = editing.text;
+    fillGroupSelect(editing.groupId); renderEditImgs(); syncTitleField();
+    $("deleteWrap").hidden = isNew;
+    open("editSheet");
+    if (isNew) setTimeout(() => (noTitleList($("fGroup").value) ? $("fText") : $("fTitle")).focus(), 250);
+  }
+  function syncTitleField() { $("titleField").hidden = noTitleList($("fGroup").value) && !$("fTitle").value; }
+  $("fGroup").addEventListener("change", syncTitleField);
+  $("fab").onclick = () => {
+    if (activeGroup === "cal") return openEvEditor();
+    if (activeGroup === "today" && !query) { calPick = new Date(); return openEvEditor(); }
+    openEdit(null);
+  };
+  $("editCancel").onclick = () => { if (editing) dropAssets(editing.added); editing = null; close("editSheet"); };
+  let uploading = 0;
+  $("fFile").onchange = async (ev) => {
+    const files = [...ev.target.files]; ev.target.value = "";
+    if (!files.length || !editing) return;
+    const target = editing;
+    uploading++; $("editSave").disabled = true;
+    toast(files.length === 1 ? "A enviar a foto…" : "A enviar " + files.length + " fotos…");
+    let failed = 0;
+    for (const f of files) {
+      let id = null;
+      if (online() && assets) { try { id = await timeout(uploadImage(f), 30000); } catch {} }
+      if (id) { target.images.push(id); target.added.push(id); }
+      else {
+        // sem internet: a foto fica guardada no telemóvel e é enviada mais tarde
+        const blob = await resizeToBlob(f), d = blob && await blobToDataURL(blob);
+        if (d) target.images.push(d); else failed++;
+      }
+      if (editing === target) renderEditImgs();
+    }
+    uploading--; if (!uploading) $("editSave").disabled = false;
+    if (failed) toast(failed === 1 ? "Uma foto não foi enviada" : failed + " fotos não foram enviadas");
+  };
+  $("fNewGroup").onclick = async () => {
+    const g = await newGroup(); if (g) { fillGroupSelect(g.id); renderChips(); }
+  };
+  $("editSave").onclick = async () => {
+    if (!editing || uploading) return;
+    const title = $("titleField").hidden ? "" : $("fTitle").value.trim(), text = $("fText").value.trim();
+    if (!title && !text && !editing.images.length) { toast("Escreve um título, texto ou junta uma foto"); return; }
+    Object.assign(editing, { title, text, groupId: $("fGroup").value, updated: Date.now() });
+    const e = editing, removed = e.removed;
+    $("editSave").disabled = true;
+    try {
+      await saveEntry(e);
+      const i = memory.entries.findIndex((x) => x.id === e.id);
+      const clean = { ...entryBody(e), id: e.id };
+      if (i >= 0) memory.entries[i] = clean; else memory.entries.push(clean);
+      dropAssets(removed);
+      editing = null; close("editSheet"); renderChips(); renderList();
+      if ($("viewSheet").classList.contains("open")) openView(e.id, true);
+      toast("Registo guardado");
+      autoBackup();
+    } catch {
+      toast("Não foi possível guardar. Verifica a ligação à internet e tenta outra vez.");
+    } finally { $("editSave").disabled = false; }
+  };
+  $("editDelete").onclick = async () => {
+    if (!editing || !(await askConfirm("Apagar este registo? Esta ação não pode ser desfeita.", "Apagar", true))) return;
+    const e = editing;
+    try {
+      await removeDoc(e.id);
+      memory.entries = memory.entries.filter((x) => x.id !== e.id);
+      dropAssets([...(e.images || []), ...e.removed]);
+      editing = null; viewingId = null;
+      close("editSheet"); close("viewSheet"); renderChips(); renderList(); toast("Registo apagado");
+      autoBackup();
+    } catch { toast("Não foi possível apagar. Tenta outra vez."); }
+  };
+
+  // Listas e pastas
+  async function newGroup(folderId) {
+    if (cloudState !== "ready") return null;
+    const name = (await askText("Nome da nova lista:") || "").trim();
+    if (!name) return null;
+    const exists = memory.groups.find((g) => norm(g.name) === norm(name));
+    if (exists) { toast("Essa lista já existe"); return exists; }
+    const g = { id: "g" + uid(), name, folderId: folderId || "" };
+    try { await saveGroup(g); } catch { toast("Não foi possível criar a lista"); return null; }
+    if (!memory.groups.some((x) => x.id === g.id)) memory.groups.push(g);
+    renderChips(); toast("Lista criada");
+    return g;
+  }
+  async function newFolder() {
+    if (cloudState !== "ready") return null;
+    const name = (await askText("Nome da nova pasta:") || "").trim();
+    if (!name) return null;
+    const f = { id: "f" + uid(), name };
+    try { await saveFolder(f); } catch { toast("Não foi possível criar a pasta"); return null; }
+    if (!memory.folders.some((x) => x.id === f.id)) memory.folders.push(f);
+    renderChips(); toast("Pasta criada");
+    return f;
+  }
+  const renderGroupList = () => {};
+  $("dNewList").onclick = async () => { const g = await newGroup(""); if (g) selectView(g.id); };
+  $("dNewFolder").onclick = async () => { await newFolder(); };
+  $("openSettings").onclick = () => { closeDrawer(); driveStatus(); open("setSheet"); };
+  $("setBack").onclick = () => close("setSheet");
+
+  // Cópia de segurança (inclui as fotos, para poder ser restaurada em qualquer lado)
+  async function backupJSON() {
+    const entries = [];
+    for (const e of memory.entries) {
+      const images = [];
+      for (const x of e.images || []) {
+        if (x.startsWith("data:")) { images.push(x); continue; }
+        try { const r = await fetch(imgSrc(x)); images.push(r.ok ? (await blobToDataURL(await r.blob())) || x : x); }
+        catch { images.push(x); }
+      }
+      entries.push({ ...entryBody(e), id: e.id, images });
+    }
+    return JSON.stringify({ app: "arquivo", version: 3, saved: Date.now(), folders: memory.folders, groups: memory.groups, entries });
+  }
+  const stamp = (withTime) => {
+    const d = new Date(), p = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + (withTime ? "_" + p(d.getHours()) + "h" + p(d.getMinutes()) : "");
+  };
+  let downloads = null;
+  $("exportBtn").onclick = async () => {
+    if (!downloads) { toast("Guardar ficheiros não está disponível nesta vista"); return; }
+    toast("A preparar a cópia…");
+    const data = await backupJSON();
+    try { await downloads.save({ filename: "work-notes-copia-" + stamp(false) + ".json", data: new Blob([data], { type: "application/json" }) }); toast("Cópia guardada"); }
+    catch (e) { if (e?.code !== "declined") toast("Não foi possível guardar a cópia"); }
+  };
+  $("importBtn").onclick = () => { if (cloudState !== "ready") { toast("Primeiro abre a app com a sessão iniciada"); return; } $("importFile").click(); };
+  $("importFile").onchange = async (ev) => {
+    const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+    let obj;
+    try { obj = JSON.parse(await f.text()); if (obj.app !== "arquivo" || !Array.isArray(obj.entries)) throw 0; }
+    catch { toast("Este ficheiro não é uma cópia da Work Notes"); return; }
+    if (!(await askConfirm("Restaurar " + obj.entries.length + " registos desta cópia? Registos iguais são substituídos, os outros mantêm-se.", "Restaurar"))) return;
+    toast("A restaurar…");
+    try { await importData(obj); toast("Cópia restaurada"); }
+    catch { toast("A restauração ficou incompleta. Tenta outra vez."); }
+  };
+
+  // Google Drive
+  const DRIVE = "Google Drive", KEEP = 10;
+  async function ensureFolder() {
+    if (driveFolder) return driveFolder;
+    const r = await mcp.callTool(DRIVE, "create_file", { title: "Work Notes – cópias", contentMimeType: "application/vnd.google-apps.folder" });
+    const id = r?.payload?.id; if (!id) throw { code: "tool_error" };
+    driveFolder = id; syncDriveLink();
+    try { await col.doc("cfg").set({ kind: "cfg", driveFolder: id }); } catch {}
+    return id;
+  }
+  let meta = { autoDrive: true, last: 0, lastTry: 0, files: [] };
+  try { Object.assign(meta, JSON.parse(localStorage.getItem("wn-meta") || "{}")); } catch {}
+  const saveMeta = () => { try { localStorage.setItem("wn-meta", JSON.stringify(meta)); } catch {} };
+  let mcp = null, driveBusy = false;
+  const fmtFull = (t) => new Date(t).toLocaleString("pt-PT", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  function driveStatus(msg) {
+    $("driveStatus").textContent = msg || (meta.last ? "Última cópia no Drive: " + fmtFull(meta.last) : "Ainda não foi feita nenhuma cópia no Drive.");
+  }
+  $("autoDrive").checked = !!meta.autoDrive;
+  $("autoDrive").onchange = (e) => { meta.autoDrive = e.target.checked; saveMeta(); };
+  driveStatus();
+
+  async function driveBackup(manual) {
+    if (!mcp) { if (manual) toast("O Google Drive não está disponível nesta vista"); return; }
+    if (driveBusy || cloudState !== "ready") return;
+    driveBusy = true; $("driveBtn").disabled = true; driveStatus("A enviar a cópia para o Drive…");
+    meta.lastTry = Date.now(); saveMeta();
+    try {
+      const r = await mcp.callTool(DRIVE, "create_file", {
+        title: "work-notes-copia-" + stamp(true) + ".json",
+        textContent: await backupJSON(),
+        contentMimeType: "application/json",
+        disableConversionToGoogleType: true,
+        parentId: await ensureFolder()
+      });
+      const id = r?.payload?.id;
+      meta.last = Date.now();
+      if (id) {
+        meta.files.push(id);
+        while (meta.files.length > KEEP) {
+          const old = meta.files.shift();
+          mcp.callTool(DRIVE, "trash_file", { fileId: old }).catch(() => {});
+        }
+      }
+      saveMeta(); driveStatus();
+      if (manual) toast("Cópia guardada no Google Drive");
+    } catch (e) {
+      const c = e?.code; let msg;
+      if (c === "needs_reauth") msg = "A ligação à conta Google expirou. Toca em “Ligar conta Google”, acima.";
+      else if (c === "approval_required") msg = "Liga primeiro a tua conta Google, acima.";
+      else if (c === "offline") msg = "Sem internet: a cópia fica para quando houver ligação.";
+      else if (c === "not_in_manifest" || c === "approval_required") msg = "Falta autorizar o Google Drive. Toca em “Guardar no Drive agora” e aceita o pedido.";
+      else if (c === "blocked_by_policy") msg = "O Google Drive está bloqueado para esta conta.";
+      else if (c === "tool_error") {
+        msg = "O Google Drive recusou a cópia. Se apagaste a pasta “Work Notes – cópias”, toca outra vez em “Guardar no Drive agora” para criar uma nova.";
+        if (driveFolder) { driveFolder = ""; syncDriveLink(); try { col.doc("cfg").set({ kind: "cfg", driveFolder: "" }); } catch {} meta.files = []; saveMeta(); }
+      }
+      else msg = "Não foi possível confirmar se a cópia ficou guardada. Vê a pasta no Drive antes de tentar outra vez.";
+      driveStatus(msg);
+      if (manual) toast("A cópia no Drive falhou");
+    } finally { driveBusy = false; $("driveBtn").disabled = false; }
+  }
+  function autoBackup() {
+    if (meta.autoDrive && mcp && Date.now() - (meta.lastTry || 0) > 20 * 3600e3) driveBackup(false);
+  }
+  $("driveBtn").onclick = () => driveBackup(true);
+
+  // ---------- Calendário Google ----------
+  const CAL = "Google Calendar";
+  let TZ = ""; try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+  let calPick = null;
+  const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  let calMonth = new Date(); calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth(), 1);
+  let calEvents = [], calState = "loading", calMsg = "", calStored = null, calUnsub = null, calNeedsOk = false;
+  const p2 = (n) => String(n).padStart(2, "0");
+  const dayKey = (d) => d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+  const localISO = (d) => dayKey(d) + "T00:00:00";
+  function calInput() {
+    const end = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
+    const i = { startTime: localISO(calMonth), endTime: localISO(end), orderBy: "startTime", pageSize: 250 };
+    if (TZ) i.timeZone = TZ;
+    return i;
+  }
+  function parseEvents(payload) {
+    const list = Array.isArray(payload?.events) ? payload.events : [];
+    return list.filter((e) => e && e.status !== "cancelled").map((e) => {
+      const allDay = !!e.start?.date;
+      const start = allDay ? new Date(e.start.date + "T00:00:00") : new Date(e.start?.dateTime);
+      const end = allDay ? new Date((e.end?.date || e.start.date) + "T00:00:00") : new Date(e.end?.dateTime || e.start?.dateTime);
+      return { id: e.id, title: e.summary || "(sem título)", location: e.location || "", description: e.description || "", link: e.htmlLink || "", allDay, start, end };
+    }).filter((e) => !isNaN(e.start));
+  }
+  function calError(code) {
+    if (code === "needs_reauth") return "A ligação à conta Google expirou. Toca no botão para voltar a ligar.";
+    if (code === "approval_required" || code === "not_in_manifest") return "Liga a tua conta Google para veres o calendário aqui.";
+    if (code === "offline") return "Sem internet: o calendário aparece quando houver ligação.";
+    if (code === "blocked_by_policy") return "O Google Calendar está bloqueado para esta conta.";
+    return "";
+  }
+  function startCal() {
+    if (!mcp) { calState = "off"; return; }
+    if (calUnsub) calUnsub();
+    calState = calEvents.length ? calState : "loading";
+    const input = calInput();
+    calUnsub = mcp.watchTool(CAL, "list_events", input, (ev) => {
+      if (ev.type === "data") {
+        calEvents = parseEvents(ev.result?.payload); calState = "ok"; calMsg = ""; calNeedsOk = false;
+        calStored = ev.result?.cache?.storedAt || Date.now();
+      } else {
+        const c = ev.error?.code, m = calError(c);
+        if (m) { calEvents = []; calState = "err"; calMsg = m; calNeedsOk = (c === "approval_required" || c === "not_in_manifest" || c === "needs_reauth"); }
+        else if (calState !== "ok") { calState = "err"; calMsg = "Não foi possível ler o calendário agora. Vou tentar outra vez."; }
+        else calMsg = "Sem ligação de momento. A mostrar a última versão.";
+      }
+      if (activeGroup === "cal") renderList();
+    }, { refetchInterval: 120000, cache: { staleTime: 60000, gcTime: 7 * 864e5 } });
+  }
+  async function authorizeCal() {
+    if (window.WN && !WN.state().connected) return WN.connect();
+    try {
+      const r = await mcp.callTool(CAL, "list_events", calInput());
+      calEvents = parseEvents(r?.payload); calState = "ok"; calMsg = ""; calNeedsOk = false; calStored = Date.now();
+      startCal();
+    } catch (e) { calState = "err"; calMsg = calError(e?.code) || "Não foi possível ler o calendário."; }
+    renderList();
+  }
+  function shiftMonth(n) {
+    calMonth = n === 0 ? new Date(new Date().getFullYear(), new Date().getMonth(), 1) : new Date(calMonth.getFullYear(), calMonth.getMonth() + n, 1);
+    calEvents = []; calState = "loading"; startCal(); renderList();
+  }
+  function eventsByDay() {
+    const map = new Map(), mEnd = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1);
+    const q = norm(query);
+    calEvents.filter((e) => !q || norm(e.title).includes(q) || norm(e.location).includes(q)).forEach((e) => {
+      let d = new Date(e.start.getFullYear(), e.start.getMonth(), e.start.getDate());
+      const last = e.allDay ? new Date(e.end.getTime() - 1) : e.start;
+      while (d <= last && d < mEnd) {
+        if (d >= calMonth) { const k = dayKey(d); if (!map.has(k)) map.set(k, []); map.get(k).push(e); }
+        d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+      }
+    });
+    return map;
+  }
+  const hm = (d) => p2(d.getHours()) + ":" + p2(d.getMinutes());
+  function renderCalendar(main) {
+    const nav = document.createElement("div"); nav.className = "cal-nav";
+    const prev = document.createElement("button"); prev.className = "icon-btn"; prev.setAttribute("aria-label", "Mês anterior"); prev.textContent = "‹";
+    const next = document.createElement("button"); next.className = "icon-btn"; next.setAttribute("aria-label", "Mês seguinte"); next.textContent = "›";
+    const h = document.createElement("h3"); h.textContent = MONTHS[calMonth.getMonth()] + " " + calMonth.getFullYear();
+    const today = document.createElement("button"); today.className = "txt-btn"; today.textContent = "Hoje";
+    prev.onclick = () => shiftMonth(-1); next.onclick = () => shiftMonth(1); today.onclick = () => shiftMonth(0);
+    nav.append(h, today, prev, next); main.append(nav);
+
+    if (calState === "off") {
+      main.insertAdjacentHTML("beforeend", '<div class="empty"><strong>Calendário indisponível</strong>Liga a tua conta Google (⚙️ no menu) para veres o teu Google Calendar.</div>');
+      return;
+    }
+    const byDay = eventsByDay(), todayKey = dayKey(new Date());
+    const grid = document.createElement("div"); grid.className = "cal-grid";
+    ["Sem", "S", "T", "Q", "Q", "S", "S", "D"].forEach((w) => { const c = document.createElement("div"); c.className = "cal-wd"; c.textContent = w; grid.append(c); });
+    const lead = (calMonth.getDay() + 6) % 7, days = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 0).getDate();
+    const isoWeek = (dt) => { const t = new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate())); const wd = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - wd); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return Math.ceil(((t - y0) / 864e5 + 1) / 7); };
+    const total = Math.ceil((lead + days) / 7) * 7;
+    const weekCell = (cellIdx) => { const first = new Date(calMonth.getFullYear(), calMonth.getMonth(), cellIdx - lead + 1); const c = document.createElement("div"); c.className = "cal-wk"; c.textContent = isoWeek(first); c.setAttribute("aria-label", "Semana " + isoWeek(first)); grid.append(c); };
+    weekCell(0);
+    for (let i = 0; i < lead; i++) { const c = document.createElement("div"); c.className = "cal-day out"; grid.append(c); }
+    for (let d = 1; d <= days; d++) {
+      const date = new Date(calMonth.getFullYear(), calMonth.getMonth(), d), k = dayKey(date), n = (byDay.get(k) || []).length;
+      const b = document.createElement("button"); b.className = "cal-day" + (k === todayKey ? " today" : "") + (calPick && dayKey(calPick) === k ? " sel" : "");
+      b.setAttribute("aria-label", d + " de " + MONTHS[calMonth.getMonth()] + (n ? ", " + n + (n === 1 ? " evento" : " eventos") : ""));
+      const num = document.createElement("span"); num.className = "num"; num.textContent = d;
+      const dots = document.createElement("span"); dots.className = "dots";
+      for (let i = 0; i < Math.min(n, 3); i++) dots.append(document.createElement("i"));
+      b.append(num, dots);
+      b.onclick = () => { calPick = date; renderList(); const t = document.getElementById("day-" + k); if (t) setTimeout(() => t.scrollIntoView({ behavior: "smooth", block: "start" }), 60); else toast("Dia " + d + " escolhido · toca em “Novo evento” para criar"); };
+      grid.append(b);
+      if ((lead + d) % 7 === 0 && d < days) weekCell(lead + d);
+    }
+    for (let i = lead + days; i < total; i++) { const c = document.createElement("div"); c.className = "cal-day out"; grid.append(c); }
+
+    main.append(grid);
+
+    const st = document.createElement("div"); st.className = "cal-status" + (calState === "err" || calMsg ? " err" : "");
+    if (calState === "loading") st.textContent = "A ler o teu Google Calendar…";
+    else if (calState === "err") st.textContent = calMsg;
+    else st.textContent = (calMsg ? calMsg + " " : "") + "Sincronizado às " + hm(new Date(calStored)) + " · atualiza sozinho a cada 2 minutos";
+    if (calNeedsOk) { const a = document.createElement("button"); a.className = "txt-btn primary"; a.textContent = "Ligar conta Google"; a.onclick = authorizeCal; st.append(a); }
+    const open = document.createElement("a"); open.href = "https://calendar.google.com/calendar/r/month/" + calMonth.getFullYear() + "/" + (calMonth.getMonth() + 1) + "/1"; open.target = "_blank"; open.rel = "noopener";
+    open.textContent = "Abrir no Google Calendar"; open.style.color = "var(--list)"; open.style.fontWeight = "600";
+    st.append(open); main.append(st);
+
+    if (calState !== "ok") return;
+    const keys = [...byDay.keys()].sort();
+    if (!keys.length) {
+      main.insertAdjacentHTML("beforeend", '<div class="empty"><strong>' + (query ? "Nada encontrado neste mês" : "Sem eventos neste mês") + '</strong></div>');
+      return;
+    }
+    keys.forEach((k) => {
+      const d = new Date(k + "T00:00:00");
+      const head = document.createElement("div"); head.className = "group-head day-head" + (k === todayKey ? " today" : ""); head.id = "day-" + k;
+      head.style.scrollMarginTop = "150px";
+      const label = d.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+      head.textContent = (k === todayKey ? "Hoje · " : "") + label.charAt(0).toUpperCase() + label.slice(1);
+      main.append(head);
+      const list = document.createElement("div"); list.className = "list";
+      byDay.get(k).sort((a, b) => (b.allDay - a.allDay) || (a.start - b.start)).forEach((e) => {
+        const row = document.createElement("button"); row.className = "ev"; row.onclick = () => eventMenu(e);
+        const t = document.createElement("div"); t.className = "t"; t.textContent = e.allDay ? "Todo o dia" : hm(e.start) + "\n" + hm(e.end); t.style.whiteSpace = "pre-line";
+        const b = document.createElement("div"); b.className = "b";
+        const s = document.createElement("div"); s.className = "s"; highlight(s, e.title, query);
+        b.append(s);
+        if (e.location) { const l = document.createElement("div"); l.className = "l"; l.textContent = e.location; b.append(l); }
+        row.append(t, b); list.append(row);
+      });
+      main.append(list);
+    });
+  }
+
+  // ---------- O Meu Dia ----------
+  let todayEvents = [], todayState = "loading", todayMsg = "", todayStored = null, todayUnsub = null, todayKeyNow = "", todayNeedsOk = false;
+  function todayInput() {
+    const d = new Date(), s0 = new Date(d.getFullYear(), d.getMonth(), d.getDate()), e0 = new Date(s0.getFullYear(), s0.getMonth(), s0.getDate() + 1);
+    const i = { startTime: localISO(s0), endTime: localISO(e0), orderBy: "startTime", pageSize: 100 };
+    if (TZ) i.timeZone = TZ;
+    return i;
+  }
+  function startToday() {
+    if (!mcp) { todayState = "off"; return; }
+    const k = dayKey(new Date());
+    if (todayUnsub && todayKeyNow === k) return;
+    if (todayUnsub) todayUnsub();
+    todayKeyNow = k;
+    todayUnsub = mcp.watchTool(CAL, "list_events", todayInput(), (ev) => {
+      if (ev.type === "data") {
+        const s0 = new Date(); s0.setHours(0, 0, 0, 0); const e0 = new Date(s0.getTime() + 864e5);
+        todayEvents = parseEvents(ev.result?.payload).filter((e) => e.start < e0 && (e.allDay ? e.end > s0 : e.end > s0 || e.start >= s0));
+        todayState = "ok"; todayMsg = ""; todayNeedsOk = false; todayStored = ev.result?.cache?.storedAt || Date.now();
+      } else {
+        const c = ev.error?.code, m = calError(c);
+        if (m) { todayEvents = []; todayState = "err"; todayMsg = m; todayNeedsOk = (c === "approval_required" || c === "not_in_manifest" || c === "needs_reauth"); }
+        else if (todayState !== "ok") { todayState = "err"; todayMsg = "Não foi possível ler o calendário agora. Vou tentar outra vez."; }
+        else todayMsg = "Sem ligação de momento. A mostrar a última versão.";
+      }
+      if (activeGroup === "today") renderList();
+      renderChips();
+    }, { refetchInterval: 120000, cache: { staleTime: 60000, gcTime: 864e5 } });
+  }
+  // mudar de dia à meia-noite
+  setInterval(() => { if (mcp && todayKeyNow && todayKeyNow !== dayKey(new Date())) { startToday(); if (activeGroup === "today") renderList(); } }, 60000);
+  async function authorizeToday() {
+    if (window.WN && !WN.state().connected) return WN.connect();
+    try { const r = await mcp.callTool(CAL, "list_events", todayInput()); todayEvents = parseEvents(r?.payload); todayState = "ok"; todayNeedsOk = false; todayStored = Date.now(); todayUnsub && todayUnsub(); todayUnsub = null; startToday(); }
+    catch (e) { todayState = "err"; todayMsg = calError(e?.code) || "Não foi possível ler o calendário."; }
+    renderList();
+  }
+  function renderToday(main) {
+    const now = new Date();
+    const head = document.createElement("div"); head.className = "cal-nav";
+    const h = document.createElement("h3"); const lbl = now.toLocaleDateString("pt-PT", { weekday: "long", day: "numeric", month: "long" });
+    h.textContent = lbl.charAt(0).toUpperCase() + lbl.slice(1); h.style.textTransform = "none";
+    head.append(h); main.append(head);
+    if (todayState === "off") { main.insertAdjacentHTML("beforeend", '<div class="empty"><strong>Calendário indisponível</strong>Liga a tua conta Google (⚙️ no menu) para veres o teu dia.</div>'); return; }
+    const st = document.createElement("div"); st.className = "cal-status" + (todayState === "err" || todayMsg ? " err" : "");
+    if (todayState === "loading") st.textContent = "A ler o teu Google Calendar…";
+    else if (todayState === "err") st.textContent = todayMsg;
+    else st.textContent = (todayMsg ? todayMsg + " " : "") + "Sincronizado às " + hm(new Date(todayStored));
+    if (todayNeedsOk) { const a = document.createElement("button"); a.className = "txt-btn primary"; a.textContent = "Ligar conta Google"; a.onclick = authorizeToday; st.append(a); }
+    st.style.marginBottom = "12px"; main.append(st);
+    if (todayState !== "ok") return;
+    if (!todayEvents.length) { main.insertAdjacentHTML("beforeend", '<div class="empty"><strong>Nada marcado para hoje</strong>Toca em “Novo evento” para acrescentar algo ao teu dia.</div>'); return; }
+    const list = document.createElement("div"); list.className = "list";
+    [...todayEvents].sort((a, b) => (b.allDay - a.allDay) || (a.start - b.start)).forEach((e) => {
+      const row = document.createElement("button"); row.className = "ev"; row.onclick = () => eventMenu(e);
+      const past = !e.allDay && e.end < now, live = !e.allDay && e.start <= now && e.end > now;
+      if (past) row.style.opacity = ".55";
+      const t = document.createElement("div"); t.className = "t"; t.style.whiteSpace = "pre-line";
+      t.textContent = e.allDay ? "Todo o dia" : hm(e.start) + "\n" + hm(e.end);
+      const b = document.createElement("div"); b.className = "b";
+      const s = document.createElement("div"); s.className = "s"; s.textContent = e.title; b.append(s);
+      if (live) { const l = document.createElement("div"); l.className = "l"; l.textContent = "A decorrer agora"; l.style.color = "var(--list)"; l.style.fontWeight = "600"; b.append(l); }
+      if (e.location) { const l = document.createElement("div"); l.className = "l"; l.textContent = e.location; b.append(l); }
+      row.append(t, b); list.append(row);
+    });
+    main.append(list);
+  }
+
+  // Criar eventos
+  const toDateInput = (d) => dayKey(d);
+  const toTimeInput = (d) => p2(d.getHours()) + ":" + p2(d.getMinutes());
+  let evBusy = false;
+  let evEditing = null;
+  function eventMenu(e) {
+    const when = e.allDay ? "Todo o dia" : hm(e.start) + "–" + hm(e.end);
+    const opts = [
+      { label: "Editar evento", run: () => openEvEditor(e) },
+      { label: "Apagar evento", danger: true, run: () => deleteEvent(e) }
+    ];
+    if (e.link) opts.push({ label: "Abrir no Google Calendar", run: () => openLink(e.link) });
+    actionSheet(e.title + " · " + when, opts);
+  }
+  function refreshCal() {
+    const o = { cache: { refresh: true, staleTime: 60000, gcTime: 7 * 864e5 } };
+    mcp.callTool(CAL, "list_events", calInput(), o).catch(() => {});
+    mcp.callTool(CAL, "list_events", todayInput(), o).catch(() => {});
+  }
+  function dropLocal(id) { calEvents = calEvents.filter((x) => x.id !== id); todayEvents = todayEvents.filter((x) => x.id !== id); }
+  async function deleteEvent(e) {
+    if (!(await askConfirm("Apagar o evento “" + e.title + "” do Google Calendar?", "Apagar", true))) return;
+    try {
+      const res = await mcp.callTool(CAL, "delete_event", { eventId: e.id, notificationLevel: "NONE" });
+      dropLocal(e.id); renderList(); renderChips(); toast(res?.payload?.queued ? "Sem internet: o evento é apagado do Google Calendar quando voltar a ligação" : "Evento apagado"); refreshCal();
+    } catch (err) {
+      const m = calError(err?.code);
+      if (m) toast(m);
+      else if (err?.code === "tool_error") toast("O Google Calendar não deixou apagar este evento (pode não ser teu).");
+      else { toast("Não foi possível confirmar. Vê o calendário antes de tentar outra vez."); refreshCal(); }
+    }
+  }
+  function openEvEditor(ev) {
+    if (!mcp) { toast("O Google Calendar não está disponível nesta vista"); return; }
+    evEditing = ev || null;
+    $("evKeepOpt").hidden = !ev;
+    if (ev) {
+      const endShown = ev.allDay ? new Date(ev.end.getTime() - 864e5) : ev.end;
+      $("evSum").value = ev.title === "(sem título)" ? "" : ev.title; $("evLoc").value = ev.location || ""; $("evDesc").value = ev.description || "";
+      $("evAll").checked = ev.allDay; $("evRem").value = "keep";
+      $("evSD").value = toDateInput(ev.start); $("evST").value = ev.allDay ? "09:00" : toTimeInput(ev.start);
+      $("evED").value = toDateInput(endShown < ev.start ? ev.start : endShown); $("evET").value = ev.allDay ? "10:00" : toTimeInput(ev.end);
+      $("evTitle").textContent = "Editar evento"; $("evSave").textContent = "Guardar";
+      syncAllDay(); open("evSheet"); return;
+    }
+    $("evSave").textContent = "Criar";
+    const now = new Date(), base = calPick ? new Date(calPick) : new Date(now);
+    let start;
+    if (calPick && dayKey(calPick) !== dayKey(now)) { start = new Date(base.getFullYear(), base.getMonth(), base.getDate(), 9, 0); }
+    else { start = new Date(now); start.setMinutes(0, 0, 0); start.setHours(start.getHours() + 1); }
+    const end = new Date(start.getTime() + 3600e3);
+    $("evSum").value = ""; $("evLoc").value = ""; $("evDesc").value = ""; $("evAll").checked = false; $("evRem").value = "def";
+    $("evSD").value = toDateInput(start); $("evST").value = toTimeInput(start);
+    $("evED").value = toDateInput(end); $("evET").value = toTimeInput(end);
+    $("evTitle").textContent = "Novo evento · " + start.toLocaleDateString("pt-PT", { day: "numeric", month: "short" });
+    syncAllDay(); open("evSheet"); setTimeout(() => $("evSum").focus(), 250);
+  }
+  function syncAllDay() { const a = $("evAll").checked; $("evST").hidden = a; $("evET").hidden = a; }
+  $("evAll").onchange = syncAllDay;
+  $("evSD").onchange = () => { if ($("evED").value < $("evSD").value) $("evED").value = $("evSD").value; };
+  $("evST").onchange = () => {
+    if ($("evED").value === $("evSD").value && $("evET").value <= $("evST").value) {
+      const [h, m] = $("evST").value.split(":").map(Number); const t = new Date(2000, 0, 1, h + 1, m);
+      if (t.getDate() === 1) $("evET").value = toTimeInput(t); else { $("evET").value = "23:59"; }
+    }
+  };
+  $("evCancel").onclick = () => close("evSheet");
+  $("evSave").onclick = async () => {
+    if (evBusy) return;
+    const summary = $("evSum").value.trim(); if (!summary) { toast("Escreve um título"); return; }
+    const all = $("evAll").checked, sd = $("evSD").value, ed = $("evED").value || sd;
+    if (!sd) { toast("Escolhe a data de início"); return; }
+    const input = { summary };
+    if (all) {
+      const e = new Date(ed + "T00:00:00"); e.setDate(e.getDate() + 1);
+      input.allDay = true; input.startTime = sd + "T00:00:00"; input.endTime = dayKey(e) + "T00:00:00";
+    } else {
+      const st = $("evST").value || "09:00", et = $("evET").value || st;
+      input.startTime = sd + "T" + st + ":00"; input.endTime = ed + "T" + et + ":00";
+      if (input.endTime <= input.startTime) { toast("O fim tem de ser depois do início"); return; }
+    }
+    if (ed < sd) { toast("O fim tem de ser depois do início"); return; }
+    if (TZ) input.timeZone = TZ;
+    const loc = $("evLoc").value.trim(), desc = $("evDesc").value.trim();
+    const editing = evEditing;
+    if (editing) { input.location = loc; input.description = desc; input.eventId = editing.id; input.notificationLevel = "NONE"; }
+    else { if (loc) input.location = loc; if (desc) input.description = desc; }
+    const rem = $("evRem").value;
+    if (rem === "none") input.useDefaultReminders = false;
+    else if (rem === "def" && editing) input.useDefaultReminders = true;
+    else if (rem !== "def" && rem !== "keep") { input.useDefaultReminders = false; input.overrideReminders = [{ method: "popup", minutes: Number(rem) }]; }
+    evBusy = true; $("evSave").disabled = true; $("evSave").textContent = editing ? "A guardar…" : "A criar…";
+    try {
+      const res = await mcp.callTool(CAL, editing ? "update_event" : "create_event", input);
+      close("evSheet");
+      toast(res?.payload?.queued ? "Sem internet: fica guardado e é enviado para o Google Calendar quando voltar a ligação" : editing ? "Evento atualizado" : "Evento criado no Google Calendar");
+      const d = new Date(sd + "T00:00:00");
+      if (d.getMonth() !== calMonth.getMonth() || d.getFullYear() !== calMonth.getFullYear()) { calMonth = new Date(d.getFullYear(), d.getMonth(), 1); calEvents = []; calState = "loading"; startCal(); }
+      else mcp.callTool(CAL, "list_events", calInput(), { cache: { refresh: true, staleTime: 60000, gcTime: 7 * 864e5 } }).catch(() => {});
+      mcp.callTool(CAL, "list_events", todayInput(), { cache: { refresh: true, staleTime: 60000, gcTime: 7 * 864e5 } }).catch(() => {});
+      calPick = d; renderList();
+    } catch (e) {
+      const c = e?.code, m = calError(c);
+      if (m) toast(m);
+      else if (c === "tool_error") toast(evEditing ? "O Google Calendar não deixou alterar este evento (pode não ser teu)." : "O Google Calendar recusou o evento. Confirma as datas e tenta outra vez.");
+      else { toast("Não foi possível confirmar. Vê o calendário antes de tentar outra vez."); close("evSheet"); startCal(); }
+    } finally { evBusy = false; $("evSave").disabled = false; $("evSave").textContent = evEditing ? "Guardar" : "Criar"; }
+  };
+
+  // Partilhar
+  function openLink(url) { const a = document.createElement("a"); a.href = url; a.target = "_blank"; a.rel = "noopener"; document.body.append(a); a.click(); a.remove(); }
+  async function copyText(t) {
+    try { await navigator.clipboard.writeText(t); return true; } catch {}
+    try { const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok; } catch { return false; }
+  }
+  function shareEntry(e) {
+    const head = e.title || firstLine(e.text) || "Registo";
+    const txt = (e.title ? e.title + "\n\n" : "") + (e.text || "");
+    const opts = [
+      { label: "WhatsApp", run: () => openLink("https://wa.me/?text=" + encodeURIComponent(txt)) },
+      { label: "Email", run: () => openLink("mailto:?subject=" + encodeURIComponent(head) + "&body=" + encodeURIComponent(txt)) },
+      { label: "Copiar o texto", run: async () => toast((await copyText(txt)) ? "Texto copiado" : "Não foi possível copiar") }
+    ];
+    if (navigator.share) opts.unshift({ label: "Outras apps…", run: async () => { try { await navigator.share({ title: head, text: txt }); } catch (err) { if (err?.name !== "AbortError") toast("Usa WhatsApp, Email ou Copiar"); } } });
+    if (e.images?.length) opts.push({ label: "(as fotos não são enviadas)", run: () => {} });
+    actionSheet("Partilhar “" + head.slice(0, 40) + "”", opts);
+  }
+
+  // Tema
+  let themePref = "auto"; try { themePref = localStorage.getItem("wn-theme") || "auto"; } catch {}
+  let applyingTheme = false;
+  function applyTheme() {
+    applyingTheme = true;
+    if (themePref === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", themePref);
+    applyingTheme = false;
+  }
+  new MutationObserver(() => { if (!applyingTheme && themePref !== "auto" && document.documentElement.getAttribute("data-theme") !== themePref) applyTheme(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  $("themeSel").value = themePref;
+  $("themeSel").onchange = () => { themePref = $("themeSel").value; try { localStorage.setItem("wn-theme", themePref); } catch {} applyTheme(); };
+  applyTheme();
+
+  // Pesquisa
+  let qT;
+  $("q").addEventListener("input", (ev) => {
+    $("searchWrap").classList.toggle("has", !!ev.target.value);
+    clearTimeout(qT); qT = setTimeout(() => { query = ev.target.value.trim(); renderList(); }, 120);
+  });
+  $("q").addEventListener("keydown", (ev) => { if (ev.key === "Enter") ev.target.blur(); });
+  $("clearQ").onclick = () => { $("q").value = ""; query = ""; $("searchWrap").classList.remove("has"); renderList(); $("q").focus(); };
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape") return;
+    if ($("viewer").classList.contains("open")) return $("viewer").classList.remove("open");
+    if ($("asWrap").classList.contains("open")) return $("asWrap").classList.remove("open");
+    if (picked.size) { picked.clear(); return renderList(); }
+    if ($("drawer").classList.contains("open")) return closeDrawer();
+    for (const id of ["editSheet", "evSheet", "setSheet", "viewSheet"]) if ($(id).classList.contains("open")) return close(id);
+  });
+
+  // ---------- Arranque ----------
+  renderChips(); renderList();
+  try { const lu = localStorage.getItem("wn-last-user"); if (lu) loadOffline(lu); } catch {}
+  (function waitClaude(n) {
+    if (window.claude?.use) {
+      initCloud();
+      claude.use("downloads").then((d) => { downloads = d; }).catch(() => {});
+      claude.use("mcp").then((m) => { mcp = m; if (activeGroup === "cal") { startCal(); renderList(); } if (m) { startToday(); renderList(); } else { todayState = "off"; renderList(); } driveStatus(m ? "" : "O Google Drive não está disponível."); }).catch(() => {});
+    } else if (n > 0) setTimeout(() => waitClaude(n - 1), 250);
+    else if (cloudState !== "ready") { cloudState = "off"; renderList(); }
+  })(20);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  renderSync();
+})();
+</script>
+</body>
+</html>
